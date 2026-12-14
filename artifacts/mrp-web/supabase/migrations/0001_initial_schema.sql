@@ -1,6 +1,6 @@
 -- ============================================================================
 -- Sistema Integrado de Gestión de Materiales, Depósito, Compras y MRP
--- Esquema definitivo para Supabase (PostgreSQL + Auth + Storage)
+-- Esquema definitivo para Supabase (PostgreSQL + Storage) · Compatible con Clerk
 -- Inspiración funcional: ERPNext (solo materiales, depósito, compras, planta)
 -- Fuente única persistente: Supabase (sin localStorage ni bases paralelas)
 -- ============================================================================
@@ -18,11 +18,12 @@ end;
 $$;
 
 -- ============================================================================
--- 1. USUARIOS, ROLES Y PERMISOS (vinculado a Supabase Auth)
+-- 1. USUARIOS, ROLES Y PERMISOS (preparado para Clerk)
 -- ============================================================================
 create table if not exists public.profiles (
-  id uuid primary key references auth.users(id) on delete cascade,
-  email text not null,
+  id uuid primary key default gen_random_uuid(),
+  clerk_user_id text unique,
+  email text not null unique,
   full_name text,
   role text not null default 'operador' check (
     role in ('admin', 'planificador', 'comprador', 'deposito', 'calidad', 'operador')
@@ -33,31 +34,10 @@ create table if not exists public.profiles (
   updated_at timestamptz not null default timezone('utc', now())
 );
 
+drop trigger if exists trg_profiles_updated_at on public.profiles;
 create trigger trg_profiles_updated_at
   before update on public.profiles
   for each row execute function public.set_updated_at();
-
-create or replace function public.handle_new_user()
-returns trigger
-language plpgsql
-security definer set search_path = public
-as $$
-begin
-  insert into public.profiles (id, email, full_name)
-  values (
-    new.id,
-    new.email,
-    coalesce(new.raw_user_meta_data ->> 'full_name', split_part(new.email, '@', 1))
-  )
-  on conflict (id) do nothing;
-  return new;
-end;
-$$;
-
-drop trigger if exists on_auth_user_created on auth.users;
-create trigger on_auth_user_created
-  after insert on auth.users
-  for each row execute function public.handle_new_user();
 
 -- ============================================================================
 -- 2. PROVEEDORES
@@ -78,12 +58,13 @@ create table if not exists public.suppliers (
   updated_at timestamptz not null default timezone('utc', now())
 );
 
+drop trigger if exists trg_suppliers_updated_at on public.suppliers;
 create trigger trg_suppliers_updated_at
   before update on public.suppliers
   for each row execute function public.set_updated_at();
 
 -- ============================================================================
--- 3. DEPÓSITOS Y UBICACIONES JERÁRQUICAS
+-- 3. DEPÓSITOS, CATEGORÍAS Y UBICACIONES JERÁRQUICAS
 --    Jerarquía: depósito -> sector -> pañol -> fila -> columna -> nivel -> posición
 -- ============================================================================
 create table if not exists public.warehouses (
@@ -97,11 +78,11 @@ create table if not exists public.warehouses (
   updated_at timestamptz not null default timezone('utc', now())
 );
 
+drop trigger if exists trg_warehouses_updated_at on public.warehouses;
 create trigger trg_warehouses_updated_at
   before update on public.warehouses
   for each row execute function public.set_updated_at();
 
--- Categorías / familias jerárquicas de materiales
 create table if not exists public.material_categories (
   id uuid primary key default gen_random_uuid(),
   code text not null unique,
@@ -113,6 +94,7 @@ create table if not exists public.material_categories (
   updated_at timestamptz not null default timezone('utc', now())
 );
 
+drop trigger if exists trg_material_categories_updated_at on public.material_categories;
 create trigger trg_material_categories_updated_at
   before update on public.material_categories
   for each row execute function public.set_updated_at();
@@ -147,6 +129,7 @@ create table if not exists public.locations (
 create index if not exists idx_locations_warehouse on public.locations (warehouse_id);
 create index if not exists idx_locations_hierarchy on public.locations (warehouse_id, sector, panol, row_code, column_code, level_code, position_code);
 
+drop trigger if exists trg_locations_updated_at on public.locations;
 create trigger trg_locations_updated_at
   before update on public.locations
   for each row execute function public.set_updated_at();
@@ -176,8 +159,8 @@ create table if not exists public.materials (
   location_label text,
   notes text,
   active boolean not null default true,
-  created_by uuid references auth.users(id) on delete set null,
-  updated_by uuid references auth.users(id) on delete set null,
+  created_by text,
+  updated_by text,
   created_at timestamptz not null default timezone('utc', now()),
   updated_at timestamptz not null default timezone('utc', now())
 );
@@ -187,11 +170,11 @@ create index if not exists idx_materials_category on public.materials (category_
 create index if not exists idx_materials_barcode on public.materials (barcode) where barcode is not null;
 create index if not exists idx_materials_active on public.materials (active);
 
+drop trigger if exists trg_materials_updated_at on public.materials;
 create trigger trg_materials_updated_at
   before update on public.materials
   for each row execute function public.set_updated_at();
 
--- Códigos alternativos (fabricante, proveedor, EAN, interno)
 create table if not exists public.material_alt_codes (
   id uuid primary key default gen_random_uuid(),
   material_id uuid not null references public.materials(id) on delete cascade,
@@ -207,7 +190,6 @@ create table if not exists public.material_alt_codes (
 
 create index if not exists idx_material_alt_codes_code on public.material_alt_codes (alt_code);
 
--- Imágenes, fichas técnicas, manuales y documentos PDF (en Supabase Storage)
 create table if not exists public.material_attachments (
   id uuid primary key default gen_random_uuid(),
   material_id uuid not null references public.materials(id) on delete cascade,
@@ -221,13 +203,12 @@ create table if not exists public.material_attachments (
   file_size_bytes bigint,
   is_primary boolean not null default false,
   sort_order integer not null default 0,
-  uploaded_by uuid references auth.users(id) on delete set null,
+  uploaded_by text,
   created_at timestamptz not null default timezone('utc', now())
 );
 
 create index if not exists idx_material_attachments_material on public.material_attachments (material_id, file_kind, sort_order);
 
--- Relación N:M entre materiales y proveedores con datos de compra
 create table if not exists public.material_suppliers (
   id uuid primary key default gen_random_uuid(),
   material_id uuid not null references public.materials(id) on delete cascade,
@@ -244,11 +225,11 @@ create table if not exists public.material_suppliers (
   unique (material_id, supplier_id)
 );
 
+drop trigger if exists trg_material_suppliers_updated_at on public.material_suppliers;
 create trigger trg_material_suppliers_updated_at
   before update on public.material_suppliers
   for each row execute function public.set_updated_at();
 
--- Existencias distribuidas por material y ubicación física (N:M)
 create table if not exists public.material_locations (
   id uuid primary key default gen_random_uuid(),
   material_id uuid not null references public.materials(id) on delete cascade,
@@ -261,6 +242,7 @@ create table if not exists public.material_locations (
 
 create index if not exists idx_material_locations_location on public.material_locations (location_id);
 
+drop trigger if exists trg_material_locations_updated_at on public.material_locations;
 create trigger trg_material_locations_updated_at
   before update on public.material_locations
   for each row execute function public.set_updated_at();
@@ -279,6 +261,7 @@ create table if not exists public.workstations (
   updated_at timestamptz not null default timezone('utc', now())
 );
 
+drop trigger if exists trg_workstations_updated_at on public.workstations;
 create trigger trg_workstations_updated_at
   before update on public.workstations
   for each row execute function public.set_updated_at();
@@ -294,6 +277,7 @@ create table if not exists public.machines (
   updated_at timestamptz not null default timezone('utc', now())
 );
 
+drop trigger if exists trg_machines_updated_at on public.machines;
 create trigger trg_machines_updated_at
   before update on public.machines
   for each row execute function public.set_updated_at();
@@ -306,12 +290,13 @@ create table if not exists public.bom_versions (
   is_default boolean not null default true,
   effective_from date,
   notes text,
-  created_by uuid references auth.users(id) on delete set null,
+  created_by text,
   created_at timestamptz not null default timezone('utc', now()),
   updated_at timestamptz not null default timezone('utc', now()),
   unique (machine_id, version_code)
 );
 
+drop trigger if exists trg_bom_versions_updated_at on public.bom_versions;
 create trigger trg_bom_versions_updated_at
   before update on public.bom_versions
   for each row execute function public.set_updated_at();
@@ -335,6 +320,7 @@ create index if not exists idx_bom_items_version on public.bom_items (bom_versio
 create index if not exists idx_bom_items_machine on public.bom_items (machine_id);
 create index if not exists idx_bom_items_material on public.bom_items (material_id);
 
+drop trigger if exists trg_bom_items_updated_at on public.bom_items;
 create trigger trg_bom_items_updated_at
   before update on public.bom_items
   for each row execute function public.set_updated_at();
@@ -354,13 +340,14 @@ create table if not exists public.production_orders (
   ),
   priority integer not null default 100,
   notes text,
-  created_by uuid references auth.users(id) on delete set null,
+  created_by text,
   created_at timestamptz not null default timezone('utc', now()),
   updated_at timestamptz not null default timezone('utc', now())
 );
 
 create index if not exists idx_production_orders_status_due on public.production_orders (status, due_date);
 
+drop trigger if exists trg_production_orders_updated_at on public.production_orders;
 create trigger trg_production_orders_updated_at
   before update on public.production_orders
   for each row execute function public.set_updated_at();
@@ -379,19 +366,20 @@ create table if not exists public.production_requirements (
   unique (production_order_id, material_id, workstation_id)
 );
 
+drop trigger if exists trg_production_requirements_updated_at on public.production_requirements;
 create trigger trg_production_requirements_updated_at
   before update on public.production_requirements
   for each row execute function public.set_updated_at();
 
 -- ============================================================================
--- 7. SOLICITUDES INTERNAS DE MATERIALES (para puestos o producción)
+-- 7. SOLICITUDES INTERNAS DE MATERIALES
 -- ============================================================================
 create table if not exists public.material_requests (
   id uuid primary key default gen_random_uuid(),
   request_number text not null unique,
   workstation_id uuid references public.workstations(id) on delete set null,
   production_order_id uuid references public.production_orders(id) on delete set null,
-  requested_by uuid references auth.users(id) on delete set null,
+  requested_by text,
   needed_by_date date,
   priority text not null default 'media' check (priority in ('baja', 'media', 'alta', 'urgente')),
   status text not null default 'pendiente' check (
@@ -402,6 +390,7 @@ create table if not exists public.material_requests (
   updated_at timestamptz not null default timezone('utc', now())
 );
 
+drop trigger if exists trg_material_requests_updated_at on public.material_requests;
 create trigger trg_material_requests_updated_at
   before update on public.material_requests
   for each row execute function public.set_updated_at();
@@ -421,6 +410,7 @@ create table if not exists public.material_request_items (
   updated_at timestamptz not null default timezone('utc', now())
 );
 
+drop trigger if exists trg_material_request_items_updated_at on public.material_request_items;
 create trigger trg_material_request_items_updated_at
   before update on public.material_request_items
   for each row execute function public.set_updated_at();
@@ -455,8 +445,8 @@ create table if not exists public.stock_movements (
   reference_id uuid,
   reference_code text,
   reason text,
-  authorized_by uuid references auth.users(id) on delete set null,
-  created_by uuid references auth.users(id) on delete set null,
+  authorized_by text,
+  created_by text,
   created_at timestamptz not null default timezone('utc', now())
 );
 
@@ -472,13 +462,14 @@ create table if not exists public.stock_reservations (
   quantity_reserved numeric(14, 4) not null check (quantity_reserved > 0),
   quantity_consumed numeric(14, 4) not null default 0 check (quantity_consumed >= 0),
   status text not null default 'activa' check (status in ('activa', 'parcial', 'consumida', 'liberada')),
-  created_by uuid references auth.users(id) on delete set null,
+  created_by text,
   created_at timestamptz not null default timezone('utc', now()),
   updated_at timestamptz not null default timezone('utc', now())
 );
 
 create index if not exists idx_stock_reservations_material on public.stock_reservations (material_id, status);
 
+drop trigger if exists trg_stock_reservations_updated_at on public.stock_reservations;
 create trigger trg_stock_reservations_updated_at
   before update on public.stock_reservations
   for each row execute function public.set_updated_at();
@@ -494,12 +485,13 @@ create table if not exists public.inventory_counts (
   scheduled_date date,
   completed_at timestamptz,
   notes text,
-  created_by uuid references auth.users(id) on delete set null,
-  approved_by uuid references auth.users(id) on delete set null,
+  created_by text,
+  approved_by text,
   created_at timestamptz not null default timezone('utc', now()),
   updated_at timestamptz not null default timezone('utc', now())
 );
 
+drop trigger if exists trg_inventory_counts_updated_at on public.inventory_counts;
 create trigger trg_inventory_counts_updated_at
   before update on public.inventory_counts
   for each row execute function public.set_updated_at();
@@ -519,7 +511,7 @@ create table if not exists public.inventory_count_items (
   ),
   adjustment_movement_id uuid references public.stock_movements(id) on delete set null,
   notes text,
-  counted_by uuid references auth.users(id) on delete set null,
+  counted_by text,
   counted_at timestamptz,
   created_at timestamptz not null default timezone('utc', now())
 );
@@ -547,7 +539,7 @@ create table if not exists public.purchase_orders (
     origin in ('Manual', 'MRP', 'Reposicion', 'Solicitud')
   ),
   notes text,
-  created_by uuid references auth.users(id) on delete set null,
+  created_by text,
   created_at timestamptz not null default timezone('utc', now()),
   updated_at timestamptz not null default timezone('utc', now())
 );
@@ -555,6 +547,7 @@ create table if not exists public.purchase_orders (
 create index if not exists idx_purchase_orders_material on public.purchase_orders (material_id);
 create index if not exists idx_purchase_orders_status_date on public.purchase_orders (status, expected_date);
 
+drop trigger if exists trg_purchase_orders_updated_at on public.purchase_orders;
 create trigger trg_purchase_orders_updated_at
   before update on public.purchase_orders
   for each row execute function public.set_updated_at();
@@ -572,7 +565,7 @@ create table if not exists public.purchase_receipts (
     quality_status in ('no_requerida', 'pendiente', 'aceptado', 'rechazado')
   ),
   notes text,
-  created_by uuid references auth.users(id) on delete set null,
+  created_by text,
   created_at timestamptz not null default timezone('utc', now())
 );
 
@@ -590,7 +583,7 @@ create table if not exists public.quality_inspections (
   status text not null default 'pendiente' check (status in ('pendiente', 'aceptado', 'rechazado')),
   checklist jsonb not null default '[]'::jsonb,
   findings text,
-  inspector_id uuid references auth.users(id) on delete set null,
+  inspector_id text,
   inspected_at timestamptz,
   created_at timestamptz not null default timezone('utc', now()),
   updated_at timestamptz not null default timezone('utc', now())
@@ -598,6 +591,7 @@ create table if not exists public.quality_inspections (
 
 create index if not exists idx_quality_inspections_status on public.quality_inspections (status, created_at desc);
 
+drop trigger if exists trg_quality_inspections_updated_at on public.quality_inspections;
 create trigger trg_quality_inspections_updated_at
   before update on public.quality_inspections
   for each row execute function public.set_updated_at();
@@ -648,20 +642,18 @@ create table if not exists public.alerts (
   metadata jsonb not null default '{}'::jsonb,
   detected_at timestamptz not null default timezone('utc', now()),
   seen_at timestamptz,
-  seen_by uuid references auth.users(id) on delete set null,
+  seen_by text,
   resolved_at timestamptz,
-  resolved_by uuid references auth.users(id) on delete set null,
+  resolved_by text,
   resolution_note text
 );
 
--- Evita duplicados entre alertas activas (abierta/vista) conservando el historial resuelto/descartado
 create unique index if not exists idx_alerts_active_dedup
   on public.alerts (dedup_key)
   where status in ('abierta', 'vista');
 
 create index if not exists idx_alerts_status_priority on public.alerts (status, priority, detected_at desc);
 
--- Reglas base del centro de alertas (catálogo de configuración del motor)
 insert into public.alert_rules (rule_code, name, alert_type, default_priority)
 values
   ('LOW_MIN_STOCK', 'Material debajo del mínimo', 'bajo_minimo', 'alta'),
@@ -694,7 +686,7 @@ create table if not exists public.import_batches (
   error_count integer not null default 0,
   column_mapping jsonb not null default '{}'::jsonb,
   options jsonb not null default '{}'::jsonb,
-  created_by uuid references auth.users(id) on delete set null,
+  created_by text,
   created_at timestamptz not null default timezone('utc', now())
 );
 
@@ -713,7 +705,7 @@ create index if not exists idx_import_batch_items_batch on public.import_batch_i
 
 create table if not exists public.audit_logs (
   id uuid primary key default gen_random_uuid(),
-  actor_id uuid references auth.users(id) on delete set null,
+  actor_id text,
   actor_email text,
   action text not null,
   entity_type text not null,
@@ -761,26 +753,28 @@ left join (
 -- 13. SUPABASE STORAGE: BUCKET PARA IMÁGENES, FICHAS TÉCNICAS Y MANUALES PDF
 -- ============================================================================
 insert into storage.buckets (id, name, public)
-values ('material-assets', 'material-assets', false)
+values ('material-assets', 'material-assets', true)
 on conflict (id) do nothing;
 
-drop policy if exists "authenticated_read_material_assets" on storage.objects;
-create policy "authenticated_read_material_assets"
-  on storage.objects for select to authenticated
+drop policy if exists "app_read_material_assets" on storage.objects;
+create policy "app_read_material_assets"
+  on storage.objects for select to anon, authenticated
   using (bucket_id = 'material-assets');
 
-drop policy if exists "authenticated_insert_material_assets" on storage.objects;
-create policy "authenticated_insert_material_assets"
-  on storage.objects for insert to authenticated
+drop policy if exists "app_insert_material_assets" on storage.objects;
+create policy "app_insert_material_assets"
+  on storage.objects for insert to anon, authenticated
   with check (bucket_id = 'material-assets');
 
-drop policy if exists "authenticated_delete_material_assets" on storage.objects;
-create policy "authenticated_delete_material_assets"
-  on storage.objects for delete to authenticated
+drop policy if exists "app_delete_material_assets" on storage.objects;
+create policy "app_delete_material_assets"
+  on storage.objects for delete to anon, authenticated
   using (bucket_id = 'material-assets');
 
 -- ============================================================================
 -- 14. ROW LEVEL SECURITY (RLS) + INMUTABILIDAD DE KARDEX Y AUDITORÍA
+-- Nota: Se habilita anon + authenticated durante las etapas iniciales antes de
+-- activar Clerk + Supabase Third-Party Auth (luego se restringe a authenticated).
 -- ============================================================================
 do $$
 declare
@@ -819,8 +813,9 @@ begin
   loop
     execute format('alter table public.%I enable row level security;', tbl);
     execute format('drop policy if exists "authenticated_all_%I" on public.%I;', tbl, tbl);
+    execute format('drop policy if exists "app_all_%I" on public.%I;', tbl, tbl);
     execute format(
-      'create policy "authenticated_all_%I" on public.%I for all to authenticated using (true) with check (true);',
+      'create policy "app_all_%I" on public.%I for all to anon, authenticated using (true) with check (true);',
       tbl, tbl
     );
   end loop;
@@ -830,15 +825,19 @@ end $$;
 alter table public.stock_movements enable row level security;
 drop policy if exists "authenticated_select_stock_movements" on public.stock_movements;
 drop policy if exists "authenticated_insert_stock_movements" on public.stock_movements;
-create policy "authenticated_select_stock_movements"
-  on public.stock_movements for select to authenticated using (true);
-create policy "authenticated_insert_stock_movements"
-  on public.stock_movements for insert to authenticated with check (true);
+drop policy if exists "app_select_stock_movements" on public.stock_movements;
+drop policy if exists "app_insert_stock_movements" on public.stock_movements;
+create policy "app_select_stock_movements"
+  on public.stock_movements for select to anon, authenticated using (true);
+create policy "app_insert_stock_movements"
+  on public.stock_movements for insert to anon, authenticated with check (true);
 
 alter table public.audit_logs enable row level security;
 drop policy if exists "authenticated_select_audit_logs" on public.audit_logs;
 drop policy if exists "authenticated_insert_audit_logs" on public.audit_logs;
-create policy "authenticated_select_audit_logs"
-  on public.audit_logs for select to authenticated using (true);
-create policy "authenticated_insert_audit_logs"
-  on public.audit_logs for insert to authenticated with check (true);
+drop policy if exists "app_select_audit_logs" on public.audit_logs;
+drop policy if exists "app_insert_audit_logs" on public.audit_logs;
+create policy "app_select_audit_logs"
+  on public.audit_logs for select to anon, authenticated using (true);
+create policy "app_insert_audit_logs"
+  on public.audit_logs for insert to anon, authenticated with check (true);

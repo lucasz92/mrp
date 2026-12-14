@@ -3,7 +3,8 @@ name: Definitive Architecture Decisions
 description: User-confirmed tech stack, scope boundaries, mobile-first requirement, and incremental Excel import rules
 ---
 
-- **Persistence**: Supabase (PostgreSQL + Auth + Storage) is the **only** persistent source of truth. Never use Replit's built-in PostgreSQL or `localStorage` as the main database.
+- **Persistence**: Supabase (PostgreSQL + Storage) is the **only** persistent source of truth, connected via `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Never use Replit's built-in PostgreSQL or `localStorage` as the main database.
+- **Auth**: Clerk will be integrated for login in a later stage (load `clerk-auth` skill when implementing it). Until then, do not hard-block app routes behind Supabase Auth login.
 - **Stack**: Next.js App Router, React, TypeScript, Tailwind CSS, shadcn/ui, Lucide React, Vercel deployment, GitHub versioning (`artifacts/mrp-web`).
 - **Scope**: Specialized in Materials, Warehouse/Locations, Purchasing, Quality Inspection, Internal Requests, and Production/MRP (ERPNext-inspired concepts). Explicitly **no** accounting, HR, or sales modules.
 - **Responsive**: **Mobile-first** AND desktop (shop-floor QR/barcode scanning from phone, quick warehouse operations).

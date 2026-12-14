@@ -39,3 +39,9 @@ expertMode = true
 [postMerge]
 path = "scripts/post-merge.sh"
 timeoutMs = 20000
+
+[userenv]
+
+[userenv.shared]
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mdwIabfbtGAd6-Nemrew5A_g8rBRT5k"
+NEXT_PUBLIC_SUPABASE_URL = "https://obpgsgwzeoremtziwmsp.supabase.co"
