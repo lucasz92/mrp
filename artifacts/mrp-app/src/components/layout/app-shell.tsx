@@ -118,7 +118,7 @@ export function AppShell({
     <div className="flex h-full flex-col bg-[#14171a] text-[#a7aeb2]">
       {/* Marca */}
       <div className="flex h-16 items-center gap-3 border-b border-[#262b2f] px-4">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#c8322c] font-mono text-base font-bold text-white">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#3ECF8E] font-mono text-base font-bold text-[#123b2b]">
           M
         </div>
         {!collapsed && (
@@ -133,8 +133,7 @@ export function AppShell({
         )}
       </div>
 
-      {/* Línea de acento sólida roja */}
-      <div className="h-[3px] w-full bg-[#c8322c]" />
+      <div className="h-[3px] w-full bg-[#3ECF8E]" />
 
       {/* Navegación por grupos */}
       <nav
@@ -149,7 +148,7 @@ export function AppShell({
                 collapsed && "justify-center px-0"
               )}
             >
-              <span className="text-[#c8322c]">{group.code}</span>
+              <span className="text-[#3ECF8E]">{group.code}</span>
               {!collapsed && (
                 <>
                   <span className="truncate">{group.label}</span>
@@ -175,7 +174,7 @@ export function AppShell({
                         "flex items-center gap-3 border-l-[3px] px-2.5 py-2 text-[13px] font-medium transition-colors",
                         collapsed && "justify-center px-0",
                         isActive
-                          ? "border-l-[#c8322c] bg-[#252a2f] text-white font-semibold"
+                          ? "border-l-[#3ECF8E] bg-[#252a2f] text-white font-semibold"
                           : "border-l-transparent text-[#a7aeb2] hover:bg-[#1d2125] hover:text-white"
                       )}
                     >
@@ -183,7 +182,7 @@ export function AppShell({
                         name={item.icon}
                         className={cn(
                           "h-4 w-4 shrink-0",
-                          isActive ? "text-[#c8322c]" : "text-[#8b949b]"
+                          isActive ? "text-[#3ECF8E]" : "text-[#8b949b]"
                         )}
                       />
                       {!collapsed && (
@@ -376,7 +375,7 @@ export function AppShell({
               className={cn(
                 "flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-semibold",
                 pathname === "/"
-                  ? "text-[#c8322c]"
+                  ? "text-[#1C9B68]"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -389,7 +388,7 @@ export function AppShell({
               className={cn(
                 "flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-semibold",
                 pathname.startsWith("/materiales")
-                  ? "text-[#c8322c]"
+                  ? "text-[#1C9B68]"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -402,7 +401,7 @@ export function AppShell({
                 href="/escanear"
                 aria-label="Escanear código QR o de barras"
                 className={cn(
-                  "flex h-14 w-14 -mt-6 flex-col items-center justify-center border-2 border-white bg-[#c8322c] text-white shadow-md transition-colors hover:bg-[#a32520]",
+                  "flex h-14 w-14 -mt-6 flex-col items-center justify-center rounded-full border-2 border-white bg-[#1C9B68] text-white shadow-md transition-colors hover:bg-[#167d54]",
                   pathname === "/escanear" && "ring-2 ring-[#14171a]"
                 )}
               >
@@ -418,7 +417,7 @@ export function AppShell({
               className={cn(
                 "flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-semibold",
                 pathname.startsWith("/inventario")
-                  ? "text-[#c8322c]"
+                  ? "text-[#1C9B68]"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >

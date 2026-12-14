@@ -1,29 +1,39 @@
 import { AppShell } from "@/components/layout/app-shell";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
+import { redirect } from "next/navigation";
 
 export default async function AuthenticatedLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const configured = isSupabaseConfigured();
-  let userEmail: string | null = null;
+  if (!isSupabaseConfigured()) {
+    redirect("/login?error=configuration");
+  }
 
-  if (configured) {
-    try {
-      const supabase = await createClient();
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      userEmail = user?.email ?? null;
-    } catch {
-      userEmail = null;
-    }
+  const supabase = await createClient();
+  const {
+    data: { user },
+    error: userError,
+  } = await supabase.auth.getUser();
+
+  if (userError || !user) {
+    redirect("/login");
+  }
+
+  const { data: profile, error: profileError } = await supabase
+    .from("profiles")
+    .select("active")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (profileError || !profile?.active) {
+    redirect("/login?error=profile");
   }
 
   return (
-    <AppShell userEmail={userEmail} supabaseConfigured={configured}>
+    <AppShell userEmail={user.email ?? null} supabaseConfigured>
       {children}
     </AppShell>
   );

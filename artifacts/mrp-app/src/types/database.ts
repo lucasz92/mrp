@@ -1,10 +1,7 @@
 export type UserRole =
   | "admin"
-  | "planificador"
-  | "comprador"
-  | "deposito"
-  | "calidad"
-  | "operador";
+  | "operador"
+  | "consulta";
 
 export type ProductionOrderStatus =
   | "Planificada"

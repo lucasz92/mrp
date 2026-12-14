@@ -94,7 +94,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                       name={item.icon}
                       className={cn(
                         "h-4 w-4 shrink-0",
-                        active ? "text-[#c8322c]" : "text-muted-foreground"
+                        active ? "text-[#1C9B68]" : "text-muted-foreground"
                       )}
                     />
                     <div className="min-w-0 flex-1">
