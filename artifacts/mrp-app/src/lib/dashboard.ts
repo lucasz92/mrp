@@ -30,25 +30,36 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
     const todayIso = new Date().toISOString().slice(0, 10);
 
     const [
-      materialsRes,
+      stockRes,
+      materialsLocRes,
       machinesRes,
       bomRes,
       prodRes,
-      poRes,
+      poItemsRes,
+      mrpSugRes,
       auditRes,
     ] = await Promise.all([
       supabase
+        .from("v_material_stock_summary")
+        .select("material_id, physical_stock, available_stock, min_stock, max_stock"),
+      supabase
         .from("materials")
-        .select("stock, min_stock, max_stock, location_label, default_location_id"),
+        .select("id, default_location_id")
+        .eq("active", true),
       supabase.from("machines").select("id", { count: "exact", head: true }),
       supabase.from("bom_items").select("id", { count: "exact", head: true }),
       supabase
         .from("production_orders")
         .select("id", { count: "exact", head: true })
-        .not("status", "in", '("Cerrada","Cancelada")'),
+        .in("status", ["planificada", "liberada", "en_proceso"]),
       supabase
-        .from("purchase_orders")
-        .select("status, quantity, received_quantity, expected_date"),
+        .from("purchase_order_items")
+        .select("purchase_order_id, ordered_stock_qty, received_stock_qty, expected_date, status, purchase_orders!inner(status)")
+        .in("status", ["pendiente", "parcial"]),
+      supabase
+        .from("mrp_suggestions")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "pendiente"),
       supabase
         .from("audit_logs")
         .select("id, actor_id, actor_email, action, entity_type, entity_id, summary, created_at")
@@ -56,50 +67,56 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
         .limit(6),
     ]);
 
-    if (materialsRes.error) {
+    if (stockRes.error) {
       return {
         ...EMPTY_SUMMARY,
         connected: false,
-        connectionError: materialsRes.error.message,
+        connectionError: stockRes.error.message,
       };
     }
 
-    const materials = materialsRes.data ?? [];
+    const stockRows = stockRes.data ?? [];
+    const locMap = new Map(
+      (materialsLocRes.data ?? []).map((m) => [m.id, Boolean(m.default_location_id)])
+    );
+
     let materialsWithoutStock = 0;
     let materialsLowMin = 0;
     let materialsNormal = 0;
     let materialsOverMax = 0;
     let materialsWithoutLocation = 0;
 
-    for (const m of materials) {
-      const stock = Number(m.stock ?? 0);
-      const min = Number(m.min_stock ?? 0);
-      const max = Number(m.max_stock ?? 0);
-      const hasLocation = Boolean(m.location_label || m.default_location_id);
+    for (const row of stockRows) {
+      const available = Number(row.available_stock ?? 0);
+      const physical = Number(row.physical_stock ?? 0);
+      const min = Number(row.min_stock ?? 0);
+      const max = Number(row.max_stock ?? 0);
+      const hasDefaultLoc = locMap.get(row.material_id) ?? false;
 
-      if (stock > 0 && !hasLocation) materialsWithoutLocation++;
-      if (stock <= 0) materialsWithoutStock++;
-      else if (min > 0 && stock < min) materialsLowMin++;
-      else if (max > 0 && stock > max) materialsOverMax++;
+      if (physical > 0 && !hasDefaultLoc) materialsWithoutLocation++;
+      if (available <= 0) materialsWithoutStock++;
+      else if (min > 0 && available < min) materialsLowMin++;
+      else if (max > 0 && available > max) materialsOverMax++;
       else materialsNormal++;
     }
 
-    const pos = poRes.data ?? [];
-    let openPurchaseOrders = 0;
-    let suggestedPurchaseOrders = 0;
-    let overduePurchaseOrders = 0;
+    const openPoIds = new Set<string>();
+    const overduePoIds = new Set<string>();
 
-    for (const p of pos) {
-      if (p.status === "Sugerida") {
-        suggestedPurchaseOrders++;
-        continue;
-      }
-      if (p.status === "Recibida" || p.status === "Cancelada") continue;
-      const remaining = Math.max(0, Number(p.quantity) - Number(p.received_quantity));
+    for (const item of poItemsRes.data ?? []) {
+      const poObj = Array.isArray(item.purchase_orders)
+        ? item.purchase_orders[0]
+        : item.purchase_orders;
+      if (!poObj || !["emitida", "parcial"].includes(poObj.status)) continue;
+
+      const remaining = Math.max(
+        0,
+        Number(item.ordered_stock_qty) - Number(item.received_stock_qty)
+      );
       if (remaining > 0) {
-        openPurchaseOrders++;
-        if (p.expected_date && p.expected_date < todayIso) {
-          overduePurchaseOrders++;
+        openPoIds.add(item.purchase_order_id);
+        if (item.expected_date && item.expected_date < todayIso) {
+          overduePoIds.add(item.purchase_order_id);
         }
       }
     }
@@ -107,7 +124,7 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
     return {
       connected: true,
       connectionError: null,
-      materialsTotal: materials.length,
+      materialsTotal: stockRows.length,
       materialsWithoutStock,
       materialsLowMin,
       materialsNormal,
@@ -116,9 +133,9 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
       machinesCount: machinesRes.count ?? 0,
       bomItemsCount: bomRes.count ?? 0,
       openProductionOrders: prodRes.count ?? 0,
-      openPurchaseOrders,
-      suggestedPurchaseOrders,
-      overduePurchaseOrders,
+      openPurchaseOrders: openPoIds.size,
+      suggestedPurchaseOrders: mrpSugRes.count ?? 0,
+      overduePurchaseOrders: overduePoIds.size,
       recentAudit: (auditRes.data ?? []) as AuditLog[],
     };
   } catch (err) {

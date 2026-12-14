@@ -33,8 +33,7 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  // Refresca la sesión de Supabase si existe, sin bloquear la navegación
-  // mientras se integra Clerk en una etapa posterior.
+  // Refresca la sesión de Supabase Auth (único sistema de autenticación).
   await supabase.auth.getUser();
 
   return supabaseResponse;

@@ -28,7 +28,7 @@ export async function GET(request: Request) {
     const { data: matDirect, error: matErr } = await supabase
       .from("materials")
       .select(
-        "id, code, description, unit, brand, manufacturer, stock, min_stock, max_stock, location_label, supplier_label, barcode, qr_code, active"
+        "id, code, description, stock_unit, brand, manufacturer, min_stock, max_stock, barcode, qr_code, active, default_location:locations(code, name), default_supplier:suppliers(name)"
       )
       .or(`code.eq.${rawCode},barcode.eq.${rawCode},qr_code.eq.${rawCode}`)
       .limit(1)
@@ -40,7 +40,7 @@ export async function GET(request: Request) {
           kind: "schema_pending",
           code: rawCode,
           message:
-            "La tabla public.materials aún no existe en Supabase. Ejecutá 0001_initial_schema.sql en el SQL Editor.",
+            "El esquema v2 aún no fue ejecutado en Supabase. Ejecutá 0001_initial_schema.sql en el SQL Editor.",
         });
       }
       return NextResponse.json(
@@ -49,34 +49,69 @@ export async function GET(request: Request) {
       );
     }
 
-    if (matDirect) {
-      return NextResponse.json({
-        kind: "material",
-        matchedBy:
-          matDirect.code === rawCode
-            ? "code"
-            : matDirect.barcode === rawCode
-              ? "barcode"
-              : "qr_code",
-        material: matDirect,
-      });
-    }
+    let matchedMaterial = matDirect;
+    let matchedBy =
+      matDirect?.code === rawCode
+        ? "code"
+        : matDirect?.barcode === rawCode
+          ? "barcode"
+          : "qr_code";
 
     // 2. Buscar en códigos alternativos
-    const { data: altMatch } = await supabase
-      .from("material_alt_codes")
-      .select(
-        "alt_code, code_type, material:materials(id, code, description, unit, brand, manufacturer, stock, min_stock, max_stock, location_label, supplier_label, barcode, qr_code, active)"
-      )
-      .eq("alt_code", rawCode)
-      .limit(1)
-      .maybeSingle();
+    if (!matchedMaterial) {
+      const { data: altMatch } = await supabase
+        .from("material_alt_codes")
+        .select(
+          "alt_code, code_type, material:materials(id, code, description, stock_unit, brand, manufacturer, min_stock, max_stock, barcode, qr_code, active, default_location:locations(code, name), default_supplier:suppliers(name))"
+        )
+        .eq("alt_code", rawCode)
+        .limit(1)
+        .maybeSingle();
 
-    if (altMatch && altMatch.material) {
+      if (altMatch && altMatch.material) {
+        const m = Array.isArray(altMatch.material)
+          ? altMatch.material[0]
+          : altMatch.material;
+        matchedMaterial = m as typeof matDirect;
+        matchedBy = `alt_code (${altMatch.code_type})`;
+      }
+    }
+
+    if (matchedMaterial) {
+      const { data: summary } = await supabase
+        .from("v_material_stock_summary")
+        .select(
+          "physical_stock, available_stock, reserved_stock, quarantine_stock, rejected_stock, incoming_stock"
+        )
+        .eq("material_id", matchedMaterial.id)
+        .maybeSingle();
+
+      const defLoc = Array.isArray(matchedMaterial.default_location)
+        ? matchedMaterial.default_location[0]
+        : matchedMaterial.default_location;
+      const defSup = Array.isArray(matchedMaterial.default_supplier)
+        ? matchedMaterial.default_supplier[0]
+        : matchedMaterial.default_supplier;
+
       return NextResponse.json({
         kind: "material",
-        matchedBy: `alt_code (${altMatch.code_type})`,
-        material: altMatch.material,
+        matchedBy,
+        material: {
+          id: matchedMaterial.id,
+          code: matchedMaterial.code,
+          description: matchedMaterial.description,
+          unit: matchedMaterial.stock_unit,
+          brand: matchedMaterial.brand,
+          manufacturer: matchedMaterial.manufacturer,
+          stock: Number(summary?.available_stock ?? 0),
+          physical_stock: Number(summary?.physical_stock ?? 0),
+          quarantine_stock: Number(summary?.quarantine_stock ?? 0),
+          min_stock: Number(matchedMaterial.min_stock ?? 0),
+          max_stock: Number(matchedMaterial.max_stock ?? 0),
+          location_label: defLoc ? `${defLoc.code} · ${defLoc.name}` : null,
+          supplier_label: defSup?.name ?? null,
+          active: matchedMaterial.active,
+        },
       });
     }
 
@@ -92,16 +127,26 @@ export async function GET(request: Request) {
 
     if (locMatch) {
       const { data: locItems } = await supabase
-        .from("material_locations")
-        .select("quantity, material:materials(id, code, description, unit)")
+        .from("v_inventory_by_location")
+        .select("material_id, material_code, material_description, stock_unit, quantity, lot_number, stock_status")
         .eq("location_id", locMatch.id)
-        .gt("quantity", 0)
         .limit(50);
 
       return NextResponse.json({
         kind: "location",
         location: locMatch,
-        items: locItems ?? [],
+        items: (locItems ?? []).map((row) => ({
+          quantity: Number(row.quantity),
+          material: {
+            id: row.material_id,
+            code: row.material_code,
+            description:
+              row.lot_number
+                ? `${row.material_description} · Lote ${row.lot_number}`
+                : row.material_description,
+            unit: row.stock_unit,
+          },
+        })),
       });
     }
 
