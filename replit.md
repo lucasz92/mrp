@@ -1,45 +1,34 @@
-# [Project name]
+# Gestión de Materiales Integral (MRP)
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Aplicación web profesional en Next.js (App Router) + Supabase (PostgreSQL + Auth) para la gestión integral de materiales, inventario, ubicaciones, estructuras BOM, puestos de trabajo, compras, recepciones y planificación de producción (MRP).
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `PORT=3000 pnpm --filter @workspace/mrp-web run dev` — servidor de desarrollo Next.js (workflow `Start application`)
+- `pnpm --filter @workspace/mrp-web run build` — build de producción Next.js (listo para Vercel)
+- `pnpm run typecheck` — validación de tipos en todo el monorepo
+- Variables requeridas en Supabase:
+  - `NEXT_PUBLIC_SUPABASE_URL`
+  - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Next.js 15 (App Router), React 19, TypeScript 5.9
+- Tailwind CSS v4, shadcn/ui, Lucide React
+- Supabase (PostgreSQL + Auth + RLS) via `@supabase/ssr` y `@supabase/supabase-js`
+- Preparado para despliegue en Vercel (`artifacts/mrp-web/vercel.json`)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/mrp-web/src/app/` — rutas App Router (`(app)` shell autenticado, `(auth)/login`, `auth/callback`)
+- `artifacts/mrp-web/src/lib/supabase/` — clientes Supabase (`client.ts`, `server.ts`, `middleware.ts`, `config.ts`)
+- `artifacts/mrp-web/src/lib/navigation.ts` — definición única de los 13 módulos, rutas y atajos (`Ctrl+K`, `G + letra`)
+- `artifacts/mrp-web/src/types/database.ts` — tipos TypeScript compartidos para todas las entidades
+- `artifacts/mrp-web/supabase/migrations/0001_initial_schema.sql` — esquema relacional completo en PostgreSQL con RLS
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
-
-## Product
-
-_Describe the high-level user-facing capabilities of this app once they exist._
-
-## User preferences
-
-_Populate as you build — explicit user instructions worth remembering across sessions._
-
-## Gotchas
-
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- Maestro único de materiales (`public.materials`) compartido por los 13 módulos; sin duplicación ni `localStorage` como base definitiva.
+- Importaciones Excel incrementales: sin borrar registros ausentes, celdas vacías conservan el valor previo, ceros explícitos actualizan a cero y vista previa obligatoria antes de confirmar.
+- Diseño industrial limpio: fondo gris muy claro (`#f5f6f8`), superficies blancas (`#ffffff`), acento rojo sólido (`#c8322c`), negro carbón (`#14171a` / `#202428`), tipografía Segoe UI, sin degradados ni efectos exagerados.
+- Desarrollo incremental por etapas (Etapa 1: base, layout, Supabase Auth, SQL inicial y Dashboard).
