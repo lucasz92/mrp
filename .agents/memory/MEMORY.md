@@ -1,0 +1,1 @@
+- [Definitive Architecture Decisions](architecture-decisions.md) — Supabase-only (PostgreSQL/Auth/Storage), Next.js App Router, mobile-first + desktop, ERPNext-inspired MRP scope, strict incremental Excel imports.

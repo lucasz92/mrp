@@ -1,13 +1,17 @@
 import {
   ArrowLeftRight,
+  BarChart3,
+  Bell,
   Boxes,
   Calculator,
+  ClipboardList,
   Factory,
   FileSpreadsheet,
   History,
   LayoutDashboard,
   Network,
   PackagePlus,
+  ShieldCheck,
   ShoppingCart,
   SlidersHorizontal,
   Warehouse,
@@ -15,18 +19,25 @@ import {
 } from "lucide-react";
 import type { NavItem } from "@/lib/navigation";
 
-const ICONS: Record<NavItem["icon"], React.ComponentType<{ className?: string }>> = {
+const ICONS: Record<
+  NavItem["icon"],
+  React.ComponentType<{ className?: string }>
+> = {
   "layout-dashboard": LayoutDashboard,
+  bell: Bell,
   boxes: Boxes,
   network: Network,
   wrench: Wrench,
   warehouse: Warehouse,
   "arrow-left-right": ArrowLeftRight,
+  "clipboard-list": ClipboardList,
   "shopping-cart": ShoppingCart,
   "package-plus": PackagePlus,
+  "shield-check": ShieldCheck,
   factory: Factory,
   calculator: Calculator,
   "sliders-horizontal": SlidersHorizontal,
+  "bar-chart-3": BarChart3,
   "file-spreadsheet": FileSpreadsheet,
   history: History,
 };
