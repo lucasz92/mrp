@@ -137,7 +137,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
             <kbd>↑</kbd> <kbd>↓</kbd> navegar · <kbd>Enter</kbd> abrir ·{" "}
             <kbd>Esc</kbd> cerrar
           </span>
-          <span className="font-mono uppercase tracking-wider">13 módulos</span>
+          <span className="font-mono uppercase tracking-wider">{NAV_ITEMS.length} módulos</span>
         </div>
       </DialogContent>
     </Dialog>

@@ -16,8 +16,11 @@ import {
   ShoppingCart,
   Settings,
   SlidersHorizontal,
+  Store,
+  Tags,
   Warehouse,
   Wrench,
+  MapPin,
 } from "lucide-react";
 import type { NavItem } from "@/lib/navigation";
 
@@ -44,6 +47,9 @@ const ICONS: Record<
   "file-spreadsheet": FileSpreadsheet,
   history: History,
   settings: Settings,
+  store: Store,
+  tags: Tags,
+  "map-pin": MapPin,
 };
 
 export function NavIcon({

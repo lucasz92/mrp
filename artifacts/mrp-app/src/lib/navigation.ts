@@ -24,7 +24,10 @@ export interface NavItem {
     | "bar-chart-3"
     | "file-spreadsheet"
     | "history"
-    | "settings";
+    | "settings"
+    | "store"
+    | "tags"
+    | "map-pin";
   shortcut?: string;
   stage: number;
   description: string;
@@ -126,6 +129,41 @@ export const NAV_ITEMS: NavItem[] = [
     ],
   },
   {
+    id: "categorias",
+    href: "/categorias",
+    label: "Categorías de materiales",
+    shortLabel: "Categorías",
+    group: "Maestros",
+    groupIndex: 2,
+    icon: "tags",
+    shortcut: "G G",
+    stage: 2,
+    description: "Familias jerárquicas para clasificar materiales y restringir ubicaciones.",
+    plannedCapabilities: [
+      "Crear categorías y subcategorías",
+      "Clasificar materiales y asignar restricciones de ubicación",
+    ],
+    tables: ["material_categories", "materials", "locations"],
+  },
+  {
+    id: "proveedores",
+    href: "/proveedores",
+    label: "Proveedores",
+    shortLabel: "Proveedores",
+    group: "Maestros",
+    groupIndex: 2,
+    icon: "store",
+    shortcut: "G V",
+    stage: 2,
+    description: "Contactos, condiciones comerciales y plazos de entrega.",
+    plannedCapabilities: [
+      "Maestro de proveedores y contactos",
+      "Condiciones de pago y plazo habitual de entrega",
+      "Asociación con materiales y órdenes de compra",
+    ],
+    tables: ["suppliers", "material_suppliers", "purchase_orders"],
+  },
+  {
     id: "estructuras",
     href: "/estructuras",
     label: "Estructuras (BOM)",
@@ -164,22 +202,37 @@ export const NAV_ITEMS: NavItem[] = [
   {
     id: "inventario",
     href: "/inventario",
-    label: "Depósitos y ubicaciones",
+    label: "Depósitos",
     shortLabel: "Depósitos",
     group: "Depósito",
     groupIndex: 3,
     icon: "warehouse",
     shortcut: "G S",
     stage: 3,
-    description:
-      "Jerarquía depósito → sector → pañol → fila → columna → nivel → posición, etiquetas QR y escaneo móvil.",
+    description: "Depósitos físicos con dirección, estado y relaciones con sus ubicaciones.",
     plannedCapabilities: [
-      "Stock de un material distribuido en múltiples ubicaciones y ubicaciones mixtas",
-      "Control de capacidad, restricciones por categoría y posiciones libres/ocupadas",
-      "Transferencias entre ubicaciones y etiquetas imprimibles con QR / código de barras",
-      "Escaneo desde celular para consulta rápida y movimientos en planta",
+      "Maestro de depósitos y direcciones",
+      "Consulta de ubicaciones y existencias por depósito",
     ],
-    tables: ["warehouses", "locations", "material_locations", "v_material_stock_summary"],
+    tables: ["warehouses", "locations", "v_inventory_by_location"],
+  },
+  {
+    id: "ubicaciones",
+    href: "/ubicaciones",
+    label: "Ubicaciones físicas",
+    shortLabel: "Ubicaciones",
+    group: "Depósito",
+    groupIndex: 3,
+    icon: "map-pin",
+    shortcut: "G J",
+    stage: 3,
+    description: "Posiciones jerárquicas, capacidad y restricciones de almacenamiento.",
+    plannedCapabilities: [
+      "Jerarquía depósito, sector, pañol, fila, columna, nivel y posición",
+      "Tipo, capacidad, restricciones de categoría y materiales mixtos",
+      "Códigos de barras y etiquetas QR",
+    ],
+    tables: ["locations", "warehouses", "inventory_balances"],
   },
   {
     id: "movimientos",

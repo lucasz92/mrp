@@ -97,3 +97,17 @@ kbd {
   padding: 2px 5px;
   color: #58616b;
 }
+
+.mrp-sidebar-scroll {
+  scrollbar-color: #38413c transparent;
+  scrollbar-width: thin;
+}
+
+.mrp-sidebar-scroll::-webkit-scrollbar { width: 8px; }
+.mrp-sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+.mrp-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #38413c;
+  border: 2px solid #111416;
+  border-radius: 999px;
+}
+.mrp-sidebar-scroll::-webkit-scrollbar-thumb:hover { background: #56615a; }
