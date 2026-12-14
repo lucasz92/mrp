@@ -30,7 +30,7 @@ export default async function MaterialsPage() {
       .limit(1000),
     supabase
       .from("material_categories")
-      .select("id, code, name")
+      .select("id, code, name, parent_id")
       .eq("active", true)
       .order("name"),
     supabase

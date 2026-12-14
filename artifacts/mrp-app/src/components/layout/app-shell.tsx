@@ -192,10 +192,10 @@ export function AppShell({
         type="button"
         onClick={() => setPaletteOpen(true)}
         title="Cambiar o buscar módulo"
-        className={cn("flex h-[46px] shrink-0 items-center gap-2.5 border-b border-white/[0.08] text-left transition-colors hover:bg-white/[0.045]", compactSidebar ? "justify-center px-2" : "px-3")}
+        className={cn("flex h-[46px] shrink-0 items-center gap-2 border-b border-[#292d2b] text-left transition-colors hover:bg-white/[0.045]", compactSidebar ? "justify-center px-2" : "px-2")}
       >
-        <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#3ecf8e] text-xs font-bold text-[#092a1b]">M</div>
-        {!compactSidebar && <><span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[#ededed]">MRP Integral</span><ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#858985]" /></>}
+        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#3ecf8e] text-[11px] font-bold text-[#092a1b]">M</div>
+        {!compactSidebar && <><span className="min-w-0 flex-1 truncate text-[12px] font-medium text-[#ededed]">Gestión de materiales</span><ChevronDown className="h-3 w-3 shrink-0 text-[#858985]" /></>}
       </button>
 
       {/* Navegación por grupos */}
@@ -219,7 +219,7 @@ export function AppShell({
               title={compactSidebar ? group.label : undefined}
               className={cn(
                 "group/section flex min-h-[31px] w-full items-center gap-2 rounded-md px-2 text-left text-[12px] font-medium tracking-normal text-[#b3b7b4] transition-colors hover:text-white",
-                group.index > 1 && "mt-2 border-t border-white/[0.08] pt-2",
+                group.index > 1 && "mt-2 pt-2",
                 compactSidebar && "justify-center px-0"
               )}
             >
@@ -283,7 +283,7 @@ export function AppShell({
       </nav>
 
       {/* Pie de barra lateral */}
-      <div className="border-t border-white/[0.07] p-3">
+      <div className="border-t border-[#292d2b] p-3">
         <button
           type="button"
           onClick={() => setCollapsed((c) => !c)}
@@ -320,8 +320,8 @@ export function AppShell({
 
       {/* Drawer móvil */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
-            <div className="relative h-full w-[280px] max-w-[88vw] shadow-xl">
+        <div className="mrp-overlay-enter fixed inset-0 z-50 lg:hidden flex">
+            <div className="mrp-drawer-enter relative h-full w-[280px] max-w-[88vw] shadow-xl">
             {sidebarContent}
             <button
               type="button"

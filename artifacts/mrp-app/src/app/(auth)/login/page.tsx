@@ -86,7 +86,7 @@ export default function LoginPage() {
           </div>
           <div>
             <div className="text-base font-semibold tracking-[-0.02em] text-[#202A25]">
-              MRP <span className="text-[#138355]">Integral</span>
+              Gestión de materiales
             </div>
             <div className="text-xs text-muted-foreground">
               Gestión de Materiales · Inventario · Compras

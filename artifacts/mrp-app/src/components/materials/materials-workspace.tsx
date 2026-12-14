@@ -36,7 +36,7 @@ type MaterialRow = {
   available_stock: number;
 };
 
-type MaterialOption = { id: string; code: string; name: string };
+type MaterialOption = { id: string; code: string; name: string; parent_id?: string | null };
 type MaterialFormData = Omit<
   MaterialRow,
   "id" | "updated_at" | "physical_stock" | "available_stock"
@@ -68,6 +68,15 @@ const EMPTY_FORM: FormValues = {
   notes: "",
   active: true,
 };
+
+const STOCK_UNITS = [
+  { group: "Unidades", values: [["UN", "Unidad"], ["PZA", "Pieza"], ["PAR", "Par"], ["JGO", "Juego"], ["SET", "Set"]] },
+  { group: "Peso", values: [["KG", "Kilogramo"], ["G", "Gramo"], ["MG", "Miligramo"], ["TN", "Tonelada"]] },
+  { group: "Longitud", values: [["M", "Metro"], ["CM", "Centímetro"], ["MM", "Milímetro"], ["KM", "Kilómetro"]] },
+  { group: "Superficie y volumen", values: [["M2", "Metro cuadrado"], ["M3", "Metro cúbico"], ["L", "Litro"], ["ML", "Mililitro"]] },
+  { group: "Presentación", values: [["CJ", "Caja"], ["PAQ", "Paquete"], ["ROL", "Rollo"], ["BUL", "Bulto"], ["BOB", "Bobina"]] },
+  { group: "Tiempo", values: [["H", "Hora"], ["DIA", "Día"]] },
+] as const;
 
 function toFormValues(material?: MaterialRow): FormValues {
   if (!material) return { ...EMPTY_FORM };
@@ -123,6 +132,11 @@ export function MaterialsWorkspace({
   const [editing, setEditing] = React.useState<MaterialRow | null>(null);
   const [dialogOpen, setDialogOpen] = React.useState(false);
   const [values, setValues] = React.useState<FormValues>({ ...EMPTY_FORM });
+  const [categoryOptions, setCategoryOptions] = React.useState(categories);
+  const [quickCategoryOpen, setQuickCategoryOpen] = React.useState(false);
+  const [categoryDraft, setCategoryDraft] = React.useState({ code: "", name: "", parent_id: "" });
+  const [categorySaving, setCategorySaving] = React.useState(false);
+  const [categoryError, setCategoryError] = React.useState("");
   const [saving, setSaving] = React.useState(false);
   const [notice, setNotice] = React.useState<{
     tone: "success" | "error";
@@ -132,6 +146,12 @@ export function MaterialsWorkspace({
   React.useEffect(() => {
     setMaterials(initialMaterials);
   }, [initialMaterials]);
+
+  React.useEffect(() => setCategoryOptions(categories), [categories]);
+
+  const stockUnitIsPreset = STOCK_UNITS.some((group) =>
+    group.values.some(([code]) => code === values.stock_unit)
+  );
 
   const filteredMaterials = React.useMemo(() => {
     const query = search.trim().toLocaleLowerCase();
@@ -157,6 +177,9 @@ export function MaterialsWorkspace({
   const openNew = () => {
     setEditing(null);
     setValues({ ...EMPTY_FORM });
+    setQuickCategoryOpen(false);
+    setCategoryDraft({ code: "", name: "", parent_id: "" });
+    setCategoryError("");
     setNotice(null);
     setDialogOpen(true);
   };
@@ -164,8 +187,18 @@ export function MaterialsWorkspace({
   const openEdit = (material: MaterialRow) => {
     setEditing(material);
     setValues(toFormValues(material));
+    setQuickCategoryOpen(false);
+    setCategoryDraft({ code: "", name: "", parent_id: "" });
+    setCategoryError("");
     setNotice(null);
     setDialogOpen(true);
+  };
+
+  const closeDialog = () => {
+    setDialogOpen(false);
+    setQuickCategoryOpen(false);
+    setCategoryDraft({ code: "", name: "", parent_id: "" });
+    setCategoryError("");
   };
 
   const updateValue = <K extends keyof FormValues>(
@@ -247,7 +280,7 @@ export function MaterialsWorkspace({
           ? current.map((item) => (item.id === editing.id ? saved : item))
           : [...current, saved].sort((a, b) => a.code.localeCompare(b.code))
       );
-      setDialogOpen(false);
+      closeDialog();
       setNotice({
         tone: "success",
         text: `Material ${saved.code} guardado correctamente.`,
@@ -260,6 +293,36 @@ export function MaterialsWorkspace({
       });
     } finally {
       setSaving(false);
+    }
+  };
+
+  const createCategory = async () => {
+    const code = categoryDraft.code.trim().toUpperCase();
+    const name = categoryDraft.name.trim();
+    if (!code || !name) {
+      setCategoryError("Completá el código y el nombre de la categoría.");
+      return;
+    }
+    setCategorySaving(true);
+    setCategoryError("");
+    try {
+      const { data, error } = await createClient()
+        .from("material_categories")
+        .insert({ code, name, parent_id: categoryDraft.parent_id || null, active: true })
+        .select("id, code, name, parent_id")
+        .single();
+      if (error) {
+        setCategoryError(error.message);
+        return;
+      }
+      setCategoryOptions((current) => [...current, data].sort((a, b) => a.code.localeCompare(b.code)));
+      updateValue("category_id", data.id);
+      setCategoryDraft({ code: "", name: "", parent_id: "" });
+      setQuickCategoryOpen(false);
+    } catch (error) {
+      setCategoryError(error instanceof Error ? error.message : "No se pudo crear la categoría.");
+    } finally {
+      setCategorySaving(false);
     }
   };
 
@@ -413,7 +476,10 @@ export function MaterialsWorkspace({
       <Dialog
         open={dialogOpen}
         onOpenChange={(open) => {
-          if (!saving) setDialogOpen(open);
+          if (!saving) {
+            if (open) setDialogOpen(true);
+            else closeDialog();
+          }
         }}
       >
         <DialogContent className="max-h-[88vh] overflow-y-auto rounded-xl border border-border p-0">
@@ -440,14 +506,21 @@ export function MaterialsWorkspace({
                   onChange={(event) => updateValue("code", event.target.value)}
                 />
               </Field>
-              <Field label="Unidad *">
-                <Input
-                  required
-                  maxLength={30}
-                  value={values.stock_unit}
-                  onChange={(event) => updateValue("stock_unit", event.target.value)}
-                />
-              </Field>
+              <div className="space-y-1.5">
+                <Label htmlFor="material-stock-unit">Unidad *</Label>
+                <div className="space-y-2">
+                  <select
+                    id="material-stock-unit"
+                    value={stockUnitIsPreset ? values.stock_unit : "__custom__"}
+                    onChange={(event) => updateValue("stock_unit", event.target.value === "__custom__" ? (stockUnitIsPreset ? "" : values.stock_unit) : event.target.value)}
+                    className="h-10 w-full rounded-md border border-input bg-white px-3 text-[13px] text-foreground transition-colors focus-visible:outline-none focus-visible:border-[#62b995] focus-visible:ring-3 focus-visible:ring-[#3ecf8e]/15"
+                  >
+                    {STOCK_UNITS.map((group) => <optgroup key={group.group} label={group.group}>{group.values.map(([code, label]) => <option key={code} value={code}>{code} · {label}</option>)}</optgroup>)}
+                    <option value="__custom__">Otra unidad…</option>
+                  </select>
+                  {!stockUnitIsPreset && <Input required maxLength={30} aria-label="Unidad personalizada" value={values.stock_unit} placeholder="Escribí la unidad (ej. BOBINA)" onChange={(event) => updateValue("stock_unit", event.target.value)} />}
+                </div>
+              </div>
             </div>
             <Field label="Descripción *">
               <Input
@@ -458,14 +531,20 @@ export function MaterialsWorkspace({
               />
             </Field>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Categoría">
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="material-category-select">Categoría</Label>
+                  {canWrite && <button type="button" onClick={() => { setQuickCategoryOpen((open) => !open); setCategoryError(""); }} className="text-xs font-medium text-[#138355] transition-colors hover:text-[#0b6841]">{quickCategoryOpen ? "Cerrar" : "+ Nueva categoría"}</button>}
+                </div>
                 <SelectValue
+                  id="material-category-select"
                   value={values.category_id}
-                  options={categories}
+                  options={categoryOptions}
                   onChange={(value) => updateValue("category_id", value)}
                   emptyLabel="Sin categoría"
+                  hierarchical
                 />
-              </Field>
+              </div>
               <Field label="Proveedor principal">
                 <SelectValue
                   value={values.default_supplier_id}
@@ -513,6 +592,18 @@ export function MaterialsWorkspace({
                 />
               </Field>
             </div>
+            {quickCategoryOpen && (
+              <div className="mrp-inline-enter grid gap-3 rounded-lg border border-border/70 bg-[#f8faf9] p-3 sm:grid-cols-2">
+                <p className="sm:col-span-2 text-xs font-medium text-foreground">Crear categoría en el maestro</p>
+                <Input aria-label="Código de nueva categoría" required maxLength={50} placeholder="Código, ej. CAT-01" value={categoryDraft.code} onChange={(event) => setCategoryDraft((draft) => ({ ...draft, code: event.target.value }))} />
+                <Input aria-label="Nombre de nueva categoría" required maxLength={120} placeholder="Nombre de categoría" value={categoryDraft.name} onChange={(event) => setCategoryDraft((draft) => ({ ...draft, name: event.target.value }))} />
+                <div className="sm:col-span-2 flex flex-wrap items-center gap-2">
+                  <div className="min-w-[220px] flex-1 space-y-1"><Label htmlFor="new-category-parent" className="text-[11px]">Categoría superior</Label><SelectValue id="new-category-parent" value={categoryDraft.parent_id} options={categoryOptions} onChange={(parent_id) => setCategoryDraft((draft) => ({ ...draft, parent_id }))} emptyLabel="Sin categoría superior" hierarchical /></div>
+                  <Button type="button" size="sm" onClick={createCategory} disabled={categorySaving || !canWrite}>{categorySaving ? "Creando…" : "Crear y seleccionar"}</Button>
+                </div>
+                {categoryError && <p role="alert" className="sm:col-span-2 text-xs text-red-700">{categoryError}</p>}
+              </div>
+            )}
             <Field label="Observaciones">
               <textarea
                 value={values.notes}
@@ -535,7 +626,7 @@ export function MaterialsWorkspace({
                 type="button"
                 variant="outline"
                 disabled={saving}
-                onClick={() => setDialogOpen(false)}
+                onClick={closeDialog}
               >
                 Cancelar
               </Button>
@@ -572,18 +663,23 @@ function Field({
 }
 
 function SelectValue({
+  id,
   value,
   options,
   onChange,
   emptyLabel,
+  hierarchical = false,
 }: {
+  id?: string;
   value: string;
   options: MaterialOption[];
   onChange: (value: string) => void;
   emptyLabel: string;
+  hierarchical?: boolean;
 }) {
   return (
     <select
+      id={id}
       value={value}
       onChange={(event) => onChange(event.target.value)}
       className="h-9 w-full rounded-md border border-input bg-white px-3 text-sm"
@@ -591,7 +687,7 @@ function SelectValue({
       <option value="">{emptyLabel}</option>
       {options.map((option) => (
         <option key={option.id} value={option.id}>
-          {option.code} · {option.name}
+          {hierarchical && option.parent_id ? "↳ " : ""}{option.code} · {option.name}
         </option>
       ))}
     </select>

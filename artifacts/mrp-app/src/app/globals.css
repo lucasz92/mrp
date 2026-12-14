@@ -111,3 +111,52 @@ kbd {
   border-radius: 999px;
 }
 .mrp-sidebar-scroll::-webkit-scrollbar-thumb:hover { background: #56615a; }
+
+/* Transiciones inspiradas en x-transition de Alpine, implementadas en CSS/React. */
+@keyframes mrp-page-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mrp-inline-enter {
+  from { opacity: 0; transform: translateY(-4px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes mrp-drawer-enter {
+  from { opacity: .75; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes mrp-overlay-enter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mrp-overlay-leave { from { opacity: 1; } to { opacity: 0; } }
+@keyframes mrp-dialog-enter {
+  from { opacity: 0; transform: translate(-50%, 8px) scale(.985); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+@keyframes mrp-dialog-leave {
+  from { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  to { opacity: 0; transform: translate(-50%, 4px) scale(.99); }
+}
+
+main > * { animation: mrp-page-enter 220ms cubic-bezier(.2, .8, .2, 1) both; }
+.mrp-inline-enter { animation: mrp-inline-enter 160ms cubic-bezier(.16, 1, .3, 1) both; }
+.mrp-drawer-enter { animation: mrp-drawer-enter 180ms cubic-bezier(.16, 1, .3, 1) both; }
+.mrp-overlay-enter { animation: mrp-overlay-enter 160ms ease-out both; }
+[data-radix-dialog-overlay][data-state="open"] { animation: mrp-overlay-enter 160ms ease-out both; }
+[data-radix-dialog-overlay][data-state="closed"] { animation: mrp-overlay-leave 120ms ease-in both; }
+[data-radix-dialog-content][data-state="open"] { animation: mrp-dialog-enter 190ms cubic-bezier(.16, 1, .3, 1) both; }
+[data-radix-dialog-content][data-state="closed"] { animation: mrp-dialog-leave 120ms ease-in both; }
+
+button:not(:disabled), a[href], select, input, textarea {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(.2, .8, .2, 1);
+}
+button:not(:disabled):active { transform: translateY(1px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
