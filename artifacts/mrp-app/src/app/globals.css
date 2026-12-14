@@ -34,37 +34,36 @@
   --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace;
 
-  --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
 }
 
 :root {
-  --background: #f5f6f8;
-  --foreground: #202428;
+  --background: #f7f9f8;
+  --foreground: #202a25;
   --card: #ffffff;
   --card-foreground: #202428;
   --popover: #ffffff;
   --popover-foreground: #202428;
 
-  /* Rojo sólido como color de acento */
-  --primary: #c8322c;
-  --primary-foreground: #ffffff;
+  --primary: #3ecf8e;
+  --primary-foreground: #123b2b;
 
   /* Superficies neutras */
-  --secondary: #eef1f4;
-  --secondary-foreground: #202428;
-  --muted: #eef1f4;
-  --muted-foreground: #68737d;
-  --accent: #eef1f4;
-  --accent-foreground: #202428;
+  --secondary: #eef3f0;
+  --secondary-foreground: #202a25;
+  --muted: #eef3f0;
+  --muted-foreground: #68756e;
+  --accent: #eef3f0;
+  --accent-foreground: #202a25;
 
   --destructive: #a32520;
   --destructive-foreground: #ffffff;
 
-  --border: #dce1e6;
-  --input: #cfd6dd;
-  --ring: #202428;
+  --border: #e0e8e3;
+  --input: #cfd9d2;
+  --ring: #1c9b68;
 
   /* Riel lateral negro carbón */
   --rail: #14171a;
@@ -74,9 +73,9 @@
   --rail-muted: #98a1a8;
 
   /* Semáforos operativos sólidos */
-  --status-ok: #256f49;
+  --status-ok: #1c9b68;
   --status-warn: #a67400;
-  --status-bad: #c8322c;
+  --status-bad: #c44f48;
   --status-info: #265f7d;
 }
 

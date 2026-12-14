@@ -14,6 +14,7 @@ import {
   ScanBarcode,
   ShieldCheck,
   ShoppingCart,
+  Settings,
   SlidersHorizontal,
   Warehouse,
   Wrench,
@@ -42,6 +43,7 @@ const ICONS: Record<
   "bar-chart-3": BarChart3,
   "file-spreadsheet": FileSpreadsheet,
   history: History,
+  settings: Settings,
 };
 
 export function NavIcon({

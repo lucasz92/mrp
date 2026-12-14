@@ -131,7 +131,7 @@ export default async function DashboardPage() {
       key: "ok",
       label: "Normal",
       count: summary.materialsNormal,
-      color: "#256f49",
+      color: "#1C9B68",
       href: "/materiales",
     },
     {
@@ -152,7 +152,7 @@ export default async function DashboardPage() {
       key: "zero",
       label: "Sin stock",
       count: summary.materialsWithoutStock,
-      color: "#c8322c",
+      color: "#c44f48",
       href: "/inventario",
     },
   ];
@@ -162,7 +162,7 @@ export default async function DashboardPage() {
       {/* Encabezado de página */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#c8322c] mb-1.5">
+          <div className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#1C9B68] mb-1.5">
             01 · Operación
           </div>
           <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-foreground uppercase">
@@ -222,9 +222,9 @@ export default async function DashboardPage() {
                         <span
                           className={`inline-flex h-6 w-6 items-center justify-center font-mono text-xs font-bold ${
                             step.done
-                              ? "bg-[#256f49] text-white"
+                              ? "bg-[#1C9B68] text-white"
                               : isCurrent
-                                ? "bg-[#c8322c] text-white"
+                                ? "bg-[#1C9B68] text-white"
                                 : "bg-[#14171a] text-white"
                           }`}
                         >
@@ -313,7 +313,7 @@ export default async function DashboardPage() {
           href="/compras"
           className={`group flex flex-col gap-1 border border-border border-l-[5px] bg-white p-4 transition-colors hover:border-[#14171a] ${
             summary.overduePurchaseOrders > 0
-              ? "border-l-[#c8322c]"
+              ? "border-l-[#c44f48]"
               : "border-l-[#14171a]"
           }`}
         >
@@ -323,7 +323,7 @@ export default async function DashboardPage() {
           <span
             className={`text-4xl font-bold leading-none mt-1 ${
               summary.overduePurchaseOrders > 0
-                ? "text-[#c8322c]"
+                ? "text-[#c44f48]"
                 : "text-foreground"
             }`}
           >
@@ -350,7 +350,7 @@ export default async function DashboardPage() {
             <CardContent>
               {alerts.length === 0 ? (
                 <div className="flex flex-col items-center justify-center gap-1.5 py-6 text-center">
-                  <CheckCircle2 className="h-7 w-7 text-[#256f49]" />
+                  <CheckCircle2 className="h-7 w-7 text-[#1C9B68]" />
                   <div className="text-sm font-bold text-foreground">
                     Sin alertas pendientes
                   </div>
@@ -364,7 +364,7 @@ export default async function DashboardPage() {
                   {alerts.map((alert) => {
                     const borderTone =
                       alert.tone === "bad"
-                        ? "border-l-[#c8322c]"
+                        ? "border-l-[#c44f48]"
                         : alert.tone === "warn"
                           ? "border-l-[#a67400]"
                           : "border-l-[#265f7d]";
@@ -379,7 +379,7 @@ export default async function DashboardPage() {
                             <Database className="h-4 w-4 shrink-0 text-[#454d55]" />
                           )}
                           {alert.icon === "truck" && (
-                            <Truck className="h-4 w-4 shrink-0 text-[#c8322c]" />
+                            <Truck className="h-4 w-4 shrink-0 text-[#c44f48]" />
                           )}
                           {alert.icon === "cart" && (
                             <ShoppingCart className="h-4 w-4 shrink-0 text-[#a67400]" />
@@ -485,7 +485,7 @@ export default async function DashboardPage() {
               ) : (
                 <>
                   <div
-                    className="mb-3 flex h-3.5 w-full overflow-hidden bg-[#dce1e6]"
+                    className="mb-3 flex h-3.5 w-full overflow-hidden bg-[#e0e8e3]"
                     role="img"
                     aria-label="Distribución de estados de materiales"
                   >

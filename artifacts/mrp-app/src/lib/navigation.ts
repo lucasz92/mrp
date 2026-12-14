@@ -23,7 +23,8 @@ export interface NavItem {
     | "sliders-horizontal"
     | "bar-chart-3"
     | "file-spreadsheet"
-    | "history";
+    | "history"
+    | "settings";
   shortcut?: string;
   stage: number;
   description: string;
@@ -395,9 +396,28 @@ export const NAV_ITEMS: NavItem[] = [
     ],
     tables: ["audit_logs", "import_batches"],
   },
+  {
+    id: "configuracion",
+    href: "/configuracion",
+    label: "Configuración y usuarios",
+    shortLabel: "Configuración",
+    group: "Administración",
+    groupIndex: 7,
+    icon: "settings",
+    shortcut: "G U",
+    stage: 1,
+    description:
+      "Administración de usuarios, perfiles y permisos de acceso.",
+    plannedCapabilities: [
+      "Invitación de usuarios mediante Supabase Auth",
+      "Asignación de los roles administrador, operador y consulta",
+      "Activación y desactivación de perfiles",
+    ],
+    tables: ["profiles", "auth.users"],
+  },
 ];
 
-export const NAV_GROUPS: NavGroup[] = [1, 2, 3, 4, 5, 6].map((idx) => {
+export const NAV_GROUPS: NavGroup[] = [1, 2, 3, 4, 5, 6, 7].map((idx) => {
   const items = NAV_ITEMS.filter((i) => i.groupIndex === idx);
   return {
     index: idx,
