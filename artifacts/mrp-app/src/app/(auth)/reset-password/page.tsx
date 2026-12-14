@@ -53,7 +53,7 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
+    <main className="flex min-h-screen items-center justify-center bg-[radial-gradient(ellipse_at_50%_0%,#e7f8ef_0%,#f7f8fa_48%,#f7f8fa_100%)] px-4 py-10">
       <Card className="w-full max-w-[420px]">
         <CardHeader>
           <CardTitle>Establecer nueva contraseña</CardTitle>

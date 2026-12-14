@@ -307,7 +307,7 @@ export function ImportWorkspace({
   return (
     <div className="space-y-6">
       <header>
-        <p className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1C9B68]">
+        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#138355]">
           Datos y control
         </p>
         <h1 className="text-2xl font-semibold tracking-tight lg:text-3xl">

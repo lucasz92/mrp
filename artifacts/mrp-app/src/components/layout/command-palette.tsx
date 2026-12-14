@@ -58,7 +58,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="p-0 overflow-hidden">
         <DialogTitle className="sr-only">Buscar módulo o acción</DialogTitle>
-        <div className="flex items-center gap-3 px-4 py-3 border-b-2 border-[#14171a] bg-white pr-12">
+        <div className="flex items-center gap-3 border-b border-border px-4 py-4 pr-12 bg-white">
           <Search className="h-4 w-4 text-muted-foreground shrink-0" />
           <input
             autoFocus
@@ -84,9 +84,9 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                     onClick={() => navigate(item.href)}
                     onMouseEnter={() => setSelectedIndex(idx)}
                     className={cn(
-                      "flex w-full items-center gap-3 px-3 py-2.5 text-left text-[13.5px] transition-colors cursor-pointer",
+                      "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[13.5px] transition-colors cursor-pointer",
                       active
-                        ? "bg-[#14171a] text-white"
+                        ? "bg-[#eaf8f1] text-[#17201b]"
                         : "text-foreground hover:bg-secondary"
                     )}
                   >
@@ -94,7 +94,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                       name={item.icon}
                       className={cn(
                         "h-4 w-4 shrink-0",
-                        active ? "text-[#1C9B68]" : "text-muted-foreground"
+                        active ? "text-[#138355]" : "text-muted-foreground"
                       )}
                     />
                     <div className="min-w-0 flex-1">
@@ -102,7 +102,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                       <div
                         className={cn(
                           "text-xs truncate",
-                          active ? "text-[#a9b1b7]" : "text-muted-foreground"
+                          active ? "text-[#5d6b63]" : "text-muted-foreground"
                         )}
                       >
                         {item.group} · Etapa {item.stage}
@@ -111,9 +111,9 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                     {item.shortcut && (
                       <span
                         className={cn(
-                          "font-mono text-[11px] px-1.5 py-0.5 rounded-sm border",
+                          "font-mono text-[11px] px-1.5 py-0.5 rounded-md border",
                           active
-                            ? "border-[#394148] bg-[#22272c] text-[#d5dade]"
+                            ? "border-[#cbe9d8] bg-white text-[#657168]"
                             : "border-border bg-secondary text-muted-foreground"
                         )}
                       >
@@ -123,7 +123,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                     <ArrowRight
                       className={cn(
                         "h-3.5 w-3.5 shrink-0",
-                        active ? "text-white" : "text-muted-foreground/40"
+                        active ? "text-[#138355]" : "text-muted-foreground/40"
                       )}
                     />
                   </button>
@@ -132,7 +132,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
             })
           )}
         </ul>
-        <div className="flex items-center justify-between gap-4 border-t border-border bg-secondary px-4 py-2 text-[11.5px] text-muted-foreground">
+        <div className="flex items-center justify-between gap-4 border-t border-border bg-[#f8f9fa] px-4 py-2.5 text-[11.5px] text-muted-foreground">
           <span>
             <kbd>↑</kbd> <kbd>↓</kbd> navegar · <kbd>Enter</kbd> abrir ·{" "}
             <kbd>Esc</kbd> cerrar

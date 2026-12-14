@@ -10,10 +10,10 @@ export function StagePlaceholder({ item }: { item: NavItem }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#1C9B68] mb-1.5">
+          <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#138355]">
             0{item.groupIndex} · {item.group}
           </div>
-          <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-foreground uppercase">
+          <h1 className="text-2xl font-semibold tracking-[-0.035em] text-foreground lg:text-3xl">
             {item.label}
           </h1>
           <p className="mt-1.5 text-sm text-muted-foreground max-w-2xl">

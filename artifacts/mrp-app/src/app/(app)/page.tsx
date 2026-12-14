@@ -162,10 +162,10 @@ export default async function DashboardPage() {
       {/* Encabezado de página */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#1C9B68] mb-1.5">
+          <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#138355]">
             01 · Operación
           </div>
-          <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-foreground uppercase">
+          <h1 className="text-2xl font-semibold tracking-[-0.035em] text-foreground lg:text-3xl">
             Dashboard
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -262,12 +262,12 @@ export default async function DashboardPage() {
       <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
         <Link
           href="/materiales"
-          className="group flex flex-col gap-1 border border-border border-l-[5px] border-l-[#14171a] bg-white p-4 transition-colors hover:border-[#14171a]"
+          className="group flex flex-col gap-1 rounded-xl border border-border bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.035)] transition-all hover:-translate-y-0.5 hover:border-[#c9d6ce] hover:shadow-md"
         >
-          <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+          <span className="text-[11px] font-medium uppercase tracking-[0.07em] text-muted-foreground">
             Materiales en maestro
           </span>
-          <span className="text-4xl font-bold leading-none text-foreground mt-1">
+          <span className="mt-1 text-[34px] font-semibold leading-none tracking-[-0.05em] text-foreground">
             {formatNumber(summary.materialsTotal, 0)}
           </span>
           <span className="text-xs text-muted-foreground mt-1">
@@ -277,12 +277,12 @@ export default async function DashboardPage() {
 
         <Link
           href="/produccion"
-          className="group flex flex-col gap-1 border border-border border-l-[5px] border-l-[#14171a] bg-white p-4 transition-colors hover:border-[#14171a]"
+          className="group flex flex-col gap-1 rounded-xl border border-border bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.035)] transition-all hover:-translate-y-0.5 hover:border-[#c9d6ce] hover:shadow-md"
         >
-          <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+          <span className="text-[11px] font-medium uppercase tracking-[0.07em] text-muted-foreground">
             Órdenes abiertas
           </span>
-          <span className="text-4xl font-bold leading-none text-foreground mt-1">
+          <span className="mt-1 text-[34px] font-semibold leading-none tracking-[-0.05em] text-foreground">
             {formatNumber(summary.openProductionOrders, 0)}
           </span>
           <span className="text-xs text-muted-foreground mt-1">
@@ -292,16 +292,18 @@ export default async function DashboardPage() {
 
         <Link
           href="/reposicion"
-          className={`group flex flex-col gap-1 border border-border border-l-[5px] bg-white p-4 transition-colors hover:border-[#14171a] ${
-            summary.materialsLowMin > 0
-              ? "border-l-[#a67400]"
-              : "border-l-[#14171a]"
-          }`}
+          className="group flex flex-col gap-1 rounded-xl border border-border bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.035)] transition-all hover:-translate-y-0.5 hover:border-[#c9d6ce] hover:shadow-md"
         >
-          <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+          <span className="text-[11px] font-medium uppercase tracking-[0.07em] text-muted-foreground">
             Bajo mínimo
           </span>
-          <span className="text-4xl font-bold leading-none text-foreground mt-1">
+          <span
+            className={`mt-1 text-[34px] font-semibold leading-none tracking-[-0.05em] ${
+              summary.materialsLowMin > 0
+                ? "text-[#a66b00]"
+                : "text-foreground"
+            }`}
+          >
             {formatNumber(summary.materialsLowMin, 0)}
           </span>
           <span className="text-xs text-muted-foreground mt-1">
@@ -311,17 +313,13 @@ export default async function DashboardPage() {
 
         <Link
           href="/compras"
-          className={`group flex flex-col gap-1 border border-border border-l-[5px] bg-white p-4 transition-colors hover:border-[#14171a] ${
-            summary.overduePurchaseOrders > 0
-              ? "border-l-[#c44f48]"
-              : "border-l-[#14171a]"
-          }`}
+          className="group flex flex-col gap-1 rounded-xl border border-border bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.035)] transition-all hover:-translate-y-0.5 hover:border-[#c9d6ce] hover:shadow-md"
         >
-          <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+          <span className="text-[11px] font-medium uppercase tracking-[0.07em] text-muted-foreground">
             Compras atrasadas
           </span>
           <span
-            className={`text-4xl font-bold leading-none mt-1 ${
+            className={`mt-1 text-[34px] font-semibold leading-none tracking-[-0.05em] ${
               summary.overduePurchaseOrders > 0
                 ? "text-[#c44f48]"
                 : "text-foreground"
@@ -444,7 +442,7 @@ export default async function DashboardPage() {
                       href={item.href}
                       className="flex items-start gap-3 border border-border bg-white p-3 hover:border-[#14171a] hover:bg-secondary/50 transition-colors"
                     >
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#14171a] text-white">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#17201b] text-white">
                         <Icon className="h-4 w-4" />
                       </div>
                       <div className="min-w-0 flex-1">

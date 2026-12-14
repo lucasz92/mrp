@@ -4,18 +4,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-45 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-45 cursor-pointer",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground border border-[#32b87c] hover:bg-[#35bf82]",
+          "bg-primary text-primary-foreground border border-[#32b87c] shadow-[0_1px_2px_rgba(8,66,43,0.12)] hover:bg-[#35bf82] hover:shadow-[0_2px_5px_rgba(8,66,43,0.16)] active:translate-y-px",
         charcoal:
-          "bg-[#14171a] text-white border border-[#14171a] hover:bg-[#252a2f]",
+          "bg-[#171b1e] text-white border border-[#171b1e] shadow-sm hover:bg-[#292f32]",
         outline:
-          "bg-card text-foreground border border-input hover:border-foreground hover:bg-secondary",
+          "bg-card text-foreground border border-input shadow-[0_1px_2px_rgba(16,24,40,0.04)] hover:border-[#b7c0c9] hover:bg-secondary",
         secondary:
-          "bg-secondary text-secondary-foreground border border-border hover:bg-[#e4e8ed]",
+          "bg-secondary text-secondary-foreground border border-border hover:bg-[#e8ebef]",
         ghost:
           "bg-transparent text-foreground hover:bg-secondary",
         destructive:

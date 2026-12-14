@@ -267,7 +267,7 @@ export function MaterialsWorkspace({
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1C9B68]">
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#138355]">
             Maestro único
           </p>
           <h1 className="text-2xl font-semibold tracking-tight text-foreground lg:text-3xl">

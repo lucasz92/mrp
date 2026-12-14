@@ -115,36 +115,36 @@ export function AppShell({
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#14171a] text-[#a7aeb2]">
+    <div className="flex h-full flex-col bg-[#111416] text-[#a7aeb2]">
       {/* Marca */}
-      <div className="flex h-16 items-center gap-3 border-b border-[#262b2f] px-4">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#3ECF8E] font-mono text-base font-bold text-[#123b2b]">
+      <div className="flex h-[68px] items-center gap-3 border-b border-white/[0.07] px-4">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#65e5a4] to-[#25b879] text-base font-bold text-[#073b27] shadow-[0_3px_12px_rgba(62,207,142,0.18)]">
           M
         </div>
         {!collapsed && (
           <div className="min-w-0">
-            <div className="font-mono text-sm font-bold tracking-[0.16em] text-white uppercase truncate">
-              MRP INTEGRAL
+            <div className="text-[13px] font-semibold tracking-[0.015em] text-white truncate">
+              MRP <span className="text-[#62d99d]">Integral</span>
             </div>
-            <div className="text-[10px] uppercase tracking-[0.08em] text-[#7a838a] truncate">
-              Materiales · Compras · Planta
+            <div className="text-[10px] tracking-[0.02em] text-[#89938e] truncate">
+              Operaciones y abastecimiento
             </div>
           </div>
         )}
       </div>
 
-      <div className="h-[3px] w-full bg-[#3ECF8E]" />
+      <div className="h-px w-full bg-gradient-to-r from-[#3ecf8e]/70 via-[#5a8dee]/35 to-transparent" />
 
       {/* Navegación por grupos */}
       <nav
         aria-label="Navegación principal"
-        className="flex-1 overflow-y-auto px-2.5 py-2"
+        className="flex-1 overflow-y-auto px-3 py-3"
       >
         {NAV_GROUPS.map((group) => (
           <div key={group.code} className="mb-2">
             <div
               className={cn(
-                "flex items-center gap-2 px-2 pb-1.5 pt-3 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6e777e]",
+                "flex items-center gap-2 px-2 pb-2 pt-4 text-[10px] font-semibold uppercase tracking-[0.13em] text-[#79837e]",
                 collapsed && "justify-center px-0"
               )}
             >
@@ -152,11 +152,11 @@ export function AppShell({
               {!collapsed && (
                 <>
                   <span className="truncate">{group.label}</span>
-                  <span className="h-px flex-1 bg-[#262b2f]" />
+                  <span className="h-px flex-1 bg-white/[0.07]" />
                 </>
               )}
             </div>
-            <ul className="space-y-0.5">
+            <ul className="space-y-1">
               {group.items.map((item) => {
                 const isActive =
                   item.href === "/"
@@ -171,25 +171,27 @@ export function AppShell({
                       title={item.label}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "flex items-center gap-3 border-l-[3px] px-2.5 py-2 text-[13px] font-medium transition-colors",
+                        "group flex items-center gap-3 rounded-lg border border-transparent px-2.5 py-[9px] text-[13px] font-medium transition-all duration-150",
                         collapsed && "justify-center px-0",
                         isActive
-                          ? "border-l-[#3ECF8E] bg-[#252a2f] text-white font-semibold"
-                          : "border-l-transparent text-[#a7aeb2] hover:bg-[#1d2125] hover:text-white"
+                          ? "border-[#3ecf8e]/10 bg-[#3ecf8e]/[0.10] text-white font-semibold shadow-[inset_2px_0_0_#3ecf8e]"
+                          : "text-[#a7aeb2] hover:bg-white/[0.055] hover:text-white"
                       )}
                     >
                       <NavIcon
                         name={item.icon}
                         className={cn(
                           "h-4 w-4 shrink-0",
-                          isActive ? "text-[#3ECF8E]" : "text-[#8b949b]"
+                          isActive
+                            ? "text-[#62d99d]"
+                            : "text-[#89938e] group-hover:text-[#c4cec9]"
                         )}
                       />
                       {!collapsed && (
                         <>
                           <span className="flex-1 truncate">{item.shortLabel}</span>
                           {item.stage > 1 && (
-                            <span className="font-mono text-[10px] text-[#6d767d]">
+                            <span className="rounded bg-white/[0.06] px-1.5 py-0.5 text-[9px] font-medium text-[#87918c]">
                               E{item.stage}
                             </span>
                           )}
@@ -205,12 +207,12 @@ export function AppShell({
       </nav>
 
       {/* Pie de barra lateral */}
-      <div className="border-t border-[#262b2f] p-2.5">
+      <div className="border-t border-white/[0.07] p-3">
         <button
           type="button"
           onClick={() => setCollapsed((c) => !c)}
           className={cn(
-            "hidden lg:flex w-full items-center gap-3 rounded-sm px-2.5 py-2 text-xs text-[#8d969d] hover:bg-[#1d2125] hover:text-white cursor-pointer",
+            "hidden lg:flex w-full items-center gap-3 rounded-lg px-2.5 py-2.5 text-xs text-[#8d969d] hover:bg-white/[0.055] hover:text-white cursor-pointer",
             collapsed && "justify-center px-0"
           )}
           title={collapsed ? "Expandir menú" : "Contraer menú"}
@@ -225,7 +227,7 @@ export function AppShell({
           )}
         </button>
         {!collapsed && (
-          <div className="mt-2 px-2.5 text-[11px] leading-relaxed text-[#6b747b]">
+          <div className="mt-2 px-2.5 text-[10px] leading-relaxed text-[#75807a]">
             <span className="font-mono text-[#a7aeb2]">Ctrl+K</span> buscar ·{" "}
             <span className="font-mono text-[#a7aeb2]">G + letra</span> ir
           </div>
@@ -240,7 +242,7 @@ export function AppShell({
       <aside
         className={cn(
           "hidden lg:block sticky top-0 h-screen shrink-0 transition-[width] duration-200",
-          collapsed ? "w-16" : "w-[244px]"
+          collapsed ? "w-[72px]" : "w-[260px]"
         )}
       >
         {sidebarContent}
@@ -249,13 +251,13 @@ export function AppShell({
       {/* Drawer móvil */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="relative w-[260px] max-w-[85vw] h-full shadow-xl">
+            <div className="relative h-full w-[280px] max-w-[88vw] shadow-xl">
             {sidebarContent}
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label="Cerrar menú"
-              className="absolute right-3 top-4 inline-flex h-8 w-8 items-center justify-center rounded-sm text-[#a7aeb2] hover:bg-[#252a2f] hover:text-white"
+              className="absolute right-3 top-4 inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#a7aeb2] hover:bg-[#252a2f] hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -270,23 +272,22 @@ export function AppShell({
       {/* Área principal */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Barra superior */}
-        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-border bg-white px-4 lg:px-7">
+        <header className="sticky top-0 z-20 flex h-[62px] items-center gap-3 border-b border-border/80 bg-white/90 px-4 backdrop-blur-xl lg:px-8">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Abrir menú"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-border text-foreground hover:bg-secondary lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-white text-foreground hover:bg-secondary lg:hidden"
           >
             <Menu className="h-4 w-4" />
           </button>
 
           {/* Breadcrumb */}
-          <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground min-w-0">
-            <span className="hidden sm:inline">0{currentItem.groupIndex}</span>
+          <div className="flex items-center gap-2 font-sans text-[12px] font-medium text-muted-foreground min-w-0">
             <ChevronRight className="hidden sm:inline h-3 w-3 shrink-0" />
-            <span className="hidden sm:inline truncate">{currentItem.group}</span>
-            <ChevronRight className="hidden sm:inline h-3 w-3 shrink-0" />
-            <span className="text-foreground font-bold truncate">
+            <span className="hidden sm:inline truncate text-[#777f88]">{currentItem.group}</span>
+            <ChevronRight className="hidden sm:inline h-3.5 w-3.5 shrink-0 text-[#aeb5bd]" />
+            <span className="text-foreground font-semibold truncate">
               {currentItem.label}
             </span>
           </div>
@@ -297,7 +298,7 @@ export function AppShell({
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
-            className="hidden md:flex items-center gap-2.5 min-w-[210px] rounded-sm border border-input bg-background px-3 py-1.5 text-xs text-muted-foreground hover:border-foreground hover:text-foreground transition-colors cursor-pointer"
+            className="hidden md:flex items-center gap-2.5 min-w-[220px] rounded-lg border border-[#e6e9ed] bg-[#f7f8fa] px-3 py-2 text-xs text-muted-foreground hover:border-[#c5ccd3] hover:bg-white transition-all cursor-pointer"
           >
             <Search className="h-3.5 w-3.5 shrink-0" />
             <span className="flex-1 text-left">Buscar módulo...</span>
@@ -320,7 +321,7 @@ export function AppShell({
           {/* Estado de Supabase */}
           <div
             className={cn(
-              "hidden sm:inline-flex items-center gap-2 rounded-sm border px-2.5 py-1 text-[11.5px] font-semibold",
+              "hidden sm:inline-flex items-center gap-2 rounded-full border px-2.5 py-1.5 text-[11px] font-medium",
               supabaseConfigured
                 ? "border-[#b7d8c5] bg-[#eaf4ee] text-[#1f5a3b]"
                 : "border-[#e6cf84] bg-[#fbf3da] text-[#7a5600]"
@@ -335,8 +336,8 @@ export function AppShell({
           {/* Usuario / Sesión */}
           {userEmail ? (
             <div className="flex items-center gap-2">
-              <div className="hidden xl:flex items-center gap-1.5 text-xs text-muted-foreground border border-border bg-secondary px-2.5 py-1 rounded-sm">
-                <User className="h-3.5 w-3.5" />
+              <div className="hidden xl:flex items-center gap-2 text-xs text-muted-foreground border border-border bg-white px-2.5 py-1.5 rounded-lg">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#eaf8f1] text-[#138355]"><User className="h-3.5 w-3.5" /></span>
                 <span className="max-w-[160px] truncate">{userEmail}</span>
               </div>
               <Button
@@ -360,14 +361,14 @@ export function AppShell({
         </header>
 
         {/* Contenido */}
-        <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-5 pb-24 lg:px-7 lg:py-7 lg:pb-10">
+        <main className="mx-auto w-full max-w-[1680px] flex-1 px-4 py-6 pb-24 sm:px-6 lg:px-9 lg:py-8 lg:pb-12">
           {children}
         </main>
 
         {/* Barra inferior mobile-first con Escáner como herramienta principal */}
         <nav
           aria-label="Navegación móvil"
-          className="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-white lg:hidden pb-[env(safe-area-inset-bottom)]"
+          className="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-white/95 shadow-[0_-8px_28px_rgba(20,30,40,0.055)] backdrop-blur-xl lg:hidden pb-[env(safe-area-inset-bottom)]"
         >
           <div className="grid grid-cols-5 items-end h-16 px-1">
             <Link

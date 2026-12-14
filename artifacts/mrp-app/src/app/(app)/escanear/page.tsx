@@ -6,10 +6,10 @@ export default function ScannerPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <div>
-        <div className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#1C9B68] mb-1">
+        <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#138355]">
           01 · Operación en planta y depósito
         </div>
-        <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-foreground uppercase">
+        <h1 className="text-2xl font-semibold tracking-[-0.035em] text-foreground lg:text-3xl">
           Escanear código
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
