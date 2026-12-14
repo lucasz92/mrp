@@ -44,27 +44,13 @@ export function AppShell({
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [paletteOpen, setPaletteOpen] = React.useState(false);
   const [signingOut, setSigningOut] = React.useState(false);
-  const [sidebarQuery, setSidebarQuery] = React.useState("");
-  const sidebarSearchRef = React.useRef<HTMLInputElement>(null);
   const [expandedGroups, setExpandedGroups] = React.useState<Record<string, boolean>>(
     () => Object.fromEntries(NAV_GROUPS.map((group) => [group.code, true]))
   );
 
   const currentItem = getNavItemByPath(pathname);
   const compactSidebar = collapsed && !mobileOpen;
-  const visibleGroups = React.useMemo(() => {
-    const query = sidebarQuery.trim().toLocaleLowerCase();
-    if (!query) return NAV_GROUPS;
-    return NAV_GROUPS.map((group) => ({
-      ...group,
-      items: group.items.filter((item) =>
-        [item.label, item.shortLabel, item.description, group.label]
-          .join(" ")
-          .toLocaleLowerCase()
-          .includes(query)
-      ),
-    })).filter((group) => group.items.length > 0);
-  }, [sidebarQuery]);
+  const visibleGroups = NAV_GROUPS;
 
   // Preferencias visuales locales: no se mezclan con datos de Supabase.
   React.useEffect(() => {
@@ -148,7 +134,7 @@ export function AppShell({
       const key = e.key.toLowerCase();
       if (key === "/" && !isInput) {
         e.preventDefault();
-        sidebarSearchRef.current?.focus();
+        setPaletteOpen(true);
         return;
       }
 
@@ -200,67 +186,22 @@ export function AppShell({
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#111416] text-[#a7aeb2]">
+      <div className="flex h-full flex-col bg-[#111211] text-[#c5c9c7]">
       {/* Marca */}
-      <div className={cn("flex h-[68px] shrink-0 items-center gap-3 border-b border-white/[0.07]", compactSidebar ? "justify-center px-2" : "px-4")}>
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#65e5a4] to-[#25b879] text-base font-bold text-[#073b27] shadow-[0_3px_12px_rgba(62,207,142,0.18)]">
-          M
-        </div>
-        {!compactSidebar && (
-          <div className="min-w-0">
-            <div className="text-[13px] font-semibold tracking-[0.015em] text-white truncate">
-              MRP <span className="text-[#62d99d]">Integral</span>
-            </div>
-            <div className="text-[10px] tracking-[0.02em] text-[#89938e] truncate">
-              Operaciones y abastecimiento
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div className="h-px w-full shrink-0 bg-gradient-to-r from-[#3ecf8e]/70 via-[#5a8dee]/35 to-transparent" />
-
-      <div className={cn("shrink-0 pt-3", compactSidebar ? "px-3" : "px-3")}>
-        {compactSidebar ? (
-          <button
-            type="button"
-            onClick={() => setPaletteOpen(true)}
-            title="Buscar módulos (Ctrl+K)"
-            aria-label="Buscar módulos"
-            className="flex h-10 w-full items-center justify-center rounded-lg border border-white/[0.08] text-[#9ba59f] transition-colors hover:border-white/[0.15] hover:bg-white/[0.06] hover:text-white"
-          >
-            <Search className="h-4 w-4" />
-          </button>
-        ) : (
-          <label className="flex h-10 items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.035] px-3 text-[#8f9993] transition-colors focus-within:border-[#3ecf8e]/45 focus-within:bg-white/[0.055]">
-            <Search className="h-4 w-4 shrink-0" />
-            <input
-              type="search"
-              value={sidebarQuery}
-              onChange={(event) => {
-                const query = event.target.value;
-                setSidebarQuery(query);
-                if (query.trim()) {
-                  setExpandedGroups((current) => ({
-                    ...current,
-                    ...Object.fromEntries(NAV_GROUPS.map((group) => [group.code, true])),
-                  }));
-                }
-              }}
-              ref={sidebarSearchRef}
-              placeholder="Buscar en el menú"
-              aria-label="Buscar módulos de navegación"
-              className="min-w-0 flex-1 bg-transparent text-xs text-white outline-none placeholder:text-[#75807a]"
-            />
-            <kbd className="border-white/[0.12] bg-white/[0.05] text-[#aeb7b2]">/</kbd>
-          </label>
-        )}
-      </div>
+      <button
+        type="button"
+        onClick={() => setPaletteOpen(true)}
+        title="Cambiar o buscar módulo"
+        className={cn("flex h-[46px] shrink-0 items-center gap-2.5 border-b border-white/[0.08] text-left transition-colors hover:bg-white/[0.045]", compactSidebar ? "justify-center px-2" : "px-3")}
+      >
+        <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#3ecf8e] text-xs font-bold text-[#092a1b]">M</div>
+        {!compactSidebar && <><span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[#ededed]">MRP Integral</span><ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#858985]" /></>}
+      </button>
 
       {/* Navegación por grupos */}
       <nav
         aria-label="Navegación principal"
-        className="mrp-sidebar-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-3 pt-1"
+        className="mrp-sidebar-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-3 pt-2"
       >
         {visibleGroups.map((group) => {
           const groupExpanded = expandedGroups[group.code] !== false;
@@ -277,15 +218,16 @@ export function AppShell({
               aria-expanded={groupExpanded}
               title={compactSidebar ? group.label : undefined}
               className={cn(
-                "group/section flex w-full items-center gap-2 rounded-md px-2 pb-2 pt-4 text-left text-[10px] font-semibold uppercase tracking-[0.13em] text-[#79837e] transition-colors hover:text-[#c2cbc6]",
+                "group/section flex min-h-[31px] w-full items-center gap-2 rounded-md px-2 text-left text-[12px] font-medium tracking-normal text-[#b3b7b4] transition-colors hover:text-white",
+                group.index > 1 && "mt-2 border-t border-white/[0.08] pt-2",
                 compactSidebar && "justify-center px-0"
               )}
             >
-              <span className="text-[#3ecf8e]">{group.code}</span>
-              {!compactSidebar && (
+              {compactSidebar ? (
+                <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#464b47]" />
+              ) : (
                 <>
                   <span className="truncate">{group.label}</span>
-                  <span className="h-px flex-1 bg-white/[0.07]" />
                   {groupExpanded ? (
                     <ChevronDown className="h-3 w-3 shrink-0 opacity-0 transition-opacity group-hover/section:opacity-100" />
                   ) : (
@@ -294,7 +236,7 @@ export function AppShell({
                 </>
               )}
             </button>
-            <ul className={cn("space-y-1 overflow-hidden transition-[max-height,opacity] duration-200", groupExpanded ? "max-h-[640px] opacity-100" : "max-h-0 opacity-0")}>
+            <ul className={cn("space-y-0.5 overflow-hidden transition-[max-height,opacity] duration-200", groupExpanded ? "max-h-[640px] opacity-100" : "max-h-0 opacity-0")}>
               {group.items.map((item) => {
                 const isActive =
                   item.href === "/"
@@ -309,30 +251,25 @@ export function AppShell({
                       title={item.label}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "group flex items-center gap-3 rounded-lg border border-transparent px-2.5 py-[9px] text-[13px] font-medium transition-all duration-150",
+                        "group flex min-h-8 items-center gap-2.5 rounded-md px-2 text-[13px] font-normal transition-colors duration-100",
                         compactSidebar && "justify-center px-0",
                         isActive
-                          ? "border-white/[0.08] bg-white/[0.075] text-white font-semibold shadow-[inset_2px_0_0_#3ecf8e]"
-                          : "text-[#a7aeb2] hover:bg-white/[0.055] hover:text-white"
+                          ? "bg-[#202220] text-[#f1f2f1]"
+                          : "text-[#c0c3c1] hover:bg-white/[0.055] hover:text-white"
                       )}
                     >
                       <NavIcon
                         name={item.icon}
                         className={cn(
-                          "h-4 w-4 shrink-0",
+                          "h-[15px] w-[15px] shrink-0",
                           isActive
-                            ? "text-[#62d99d]"
-                            : "text-[#89938e] group-hover:text-[#c4cec9]"
+                            ? "text-[#d4d7d5]"
+                            : "text-[#858985] group-hover:text-[#c5c9c7]"
                         )}
                       />
                       {!compactSidebar && (
                         <>
                           <span className="flex-1 truncate">{item.shortLabel}</span>
-                          {item.stage > 1 && (
-                            <span className="rounded bg-white/[0.06] px-1.5 py-0.5 text-[9px] font-medium text-[#87918c]">
-                              E{item.stage}
-                            </span>
-                          )}
                         </>
                       )}
                     </Link>
@@ -343,11 +280,6 @@ export function AppShell({
             </div>
           );
         })}
-        {visibleGroups.length === 0 && (
-          <div className="px-2 py-8 text-center text-xs text-[#87918c]">
-            No se encontraron módulos.
-          </div>
-        )}
       </nav>
 
       {/* Pie de barra lateral */}
@@ -356,7 +288,7 @@ export function AppShell({
           type="button"
           onClick={() => setCollapsed((c) => !c)}
           className={cn(
-            "hidden lg:flex w-full items-center gap-3 rounded-lg px-2.5 py-2.5 text-xs text-[#8d969d] hover:bg-white/[0.055] hover:text-white cursor-pointer transition-colors",
+          "hidden lg:flex w-full items-center gap-2.5 rounded-md px-2 py-2 text-xs text-[#929692] hover:bg-white/[0.055] hover:text-white cursor-pointer transition-colors",
             compactSidebar && "justify-center px-0"
           )}
           title={collapsed ? "Expandir menú" : "Contraer menú"}
@@ -370,12 +302,6 @@ export function AppShell({
             </>
           )}
         </button>
-        {!compactSidebar && (
-          <div className="mt-2 px-2.5 text-[10px] leading-relaxed text-[#75807a]">
-            <span className="font-mono text-[#a7aeb2]">Ctrl+K</span> buscar ·{" "}
-            <span className="font-mono text-[#a7aeb2]">G + letra</span> ir
-          </div>
-        )}
       </div>
     </div>
   );
@@ -386,7 +312,7 @@ export function AppShell({
       <aside
         className={cn(
           "hidden lg:block sticky top-0 h-screen shrink-0 transition-[width] duration-200",
-          collapsed ? "w-[72px]" : "w-[260px]"
+          collapsed ? "w-[60px]" : "w-[210px]"
         )}
       >
         {sidebarContent}
