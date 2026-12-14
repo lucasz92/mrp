@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Gestión de Materiales · MRP"
+description = "Sistema integral mobile-first y desktop para gestión de materiales, depósitos y ubicaciones jerárquicas, inventario, compras, recepciones, calidad, solicitudes internas y planificación de producción (MRP) con Next.js App Router y Supabase."
+version = "1.0.0"
+id = "artifacts/mrp-app"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21622
+
+[services.development]
+run = "pnpm --filter @workspace/mrp-app run dev"
+
+[services.production]
+
+[services.production.build]
+args = [ "pnpm", "--filter", "@workspace/mrp-app", "run", "build" ]
+
+[services.production.run]
+args = [ "pnpm", "--filter", "@workspace/mrp-app", "run", "start" ]
+
+[services.production.run.env]
+PORT = "21622"
+NODE_ENV = "production"
+
+[services.env]
+PORT = "21622"
+BASE_PATH = "/"

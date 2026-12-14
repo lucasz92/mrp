@@ -4,15 +4,19 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Boxes,
   ChevronRight,
   Database,
+  LayoutDashboard,
   LogIn,
   LogOut,
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
+  ScanBarcode,
   Search,
   User,
+  Warehouse,
   X,
 } from "lucide-react";
 import { NAV_GROUPS, NAV_ITEMS, getNavItemByPath } from "@/lib/navigation";
@@ -294,12 +298,25 @@ export function AppShell({
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
-            className="hidden md:flex items-center gap-2.5 min-w-[230px] rounded-sm border border-input bg-background px-3 py-1.5 text-xs text-muted-foreground hover:border-foreground hover:text-foreground transition-colors cursor-pointer"
+            className="hidden md:flex items-center gap-2.5 min-w-[210px] rounded-sm border border-input bg-background px-3 py-1.5 text-xs text-muted-foreground hover:border-foreground hover:text-foreground transition-colors cursor-pointer"
           >
             <Search className="h-3.5 w-3.5 shrink-0" />
             <span className="flex-1 text-left">Buscar módulo...</span>
             <kbd>Ctrl K</kbd>
           </button>
+
+          {/* Acceso directo escáner en desktop */}
+          <Button
+            variant={pathname === "/escanear" ? "default" : "charcoal"}
+            size="sm"
+            asChild
+            className="hidden sm:inline-flex"
+          >
+            <Link href="/escanear">
+              <ScanBarcode className="h-3.5 w-3.5" />
+              <span>Escanear</span>
+            </Link>
+          </Button>
 
           {/* Estado de Supabase */}
           <div
@@ -344,9 +361,81 @@ export function AppShell({
         </header>
 
         {/* Contenido */}
-        <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-6 lg:px-7 lg:py-7">
+        <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-5 pb-24 lg:px-7 lg:py-7 lg:pb-10">
           {children}
         </main>
+
+        {/* Barra inferior mobile-first con Escáner como herramienta principal */}
+        <nav
+          aria-label="Navegación móvil"
+          className="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-white lg:hidden pb-[env(safe-area-inset-bottom)]"
+        >
+          <div className="grid grid-cols-5 items-end h-16 px-1">
+            <Link
+              href="/"
+              className={cn(
+                "flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-semibold",
+                pathname === "/"
+                  ? "text-[#c8322c]"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <LayoutDashboard className="h-5 w-5" />
+              <span>Tablero</span>
+            </Link>
+
+            <Link
+              href="/materiales"
+              className={cn(
+                "flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-semibold",
+                pathname.startsWith("/materiales")
+                  ? "text-[#c8322c]"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <Boxes className="h-5 w-5" />
+              <span>Materiales</span>
+            </Link>
+
+            <div className="flex flex-col items-center justify-end pb-1.5">
+              <Link
+                href="/escanear"
+                aria-label="Escanear código QR o de barras"
+                className={cn(
+                  "flex h-14 w-14 -mt-6 flex-col items-center justify-center border-2 border-white bg-[#c8322c] text-white shadow-md transition-colors hover:bg-[#a32520]",
+                  pathname === "/escanear" && "ring-2 ring-[#14171a]"
+                )}
+              >
+                <ScanBarcode className="h-6 w-6" />
+              </Link>
+              <span className="mt-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#14171a]">
+                Escanear
+              </span>
+            </div>
+
+            <Link
+              href="/inventario"
+              className={cn(
+                "flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-semibold",
+                pathname.startsWith("/inventario")
+                  ? "text-[#c8322c]"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <Warehouse className="h-5 w-5" />
+              <span>Depósito</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              className="flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-semibold text-muted-foreground hover:text-foreground cursor-pointer"
+            >
+              <Menu className="h-5 w-5" />
+              <span>Menú</span>
+            </button>
+          </div>
+        </nav>
       </div>
 
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />

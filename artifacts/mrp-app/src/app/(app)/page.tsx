@@ -32,7 +32,7 @@ export default async function DashboardPage() {
       done: summary.connected,
       title: "Conectar Supabase",
       description:
-        "Configurar NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY y ejecutar la migración SQL inicial.",
+        "Configurar NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY y ejecutar la migración SQL inicial.",
       href: "/login",
       cta: "Revisar conexión",
     },
@@ -200,7 +200,7 @@ export default async function DashboardPage() {
                 datos inventados
               </p>
             </div>
-            <Badge variant="charcoal">Etapa 1 de 6</Badge>
+            <Badge variant="charcoal">Etapa 1 de 8</Badge>
           </CardHeader>
           <CardContent>
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">

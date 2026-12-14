@@ -4,12 +4,11 @@ Aplicación web profesional **mobile-first y desktop** en Next.js (App Router) +
 
 ## Run & Operate
 
-- `PORT=3000 pnpm --filter @workspace/mrp-web run dev` — servidor de desarrollo Next.js (workflow `Start application`)
-- `pnpm --filter @workspace/mrp-web run build` — build de producción Next.js (preparado para Vercel)
+- `pnpm --filter @workspace/mrp-app run build` — build de producción Next.js (preparado para Vercel)
 - `pnpm run typecheck` — validación de tipos en todo el monorepo
 - Variables requeridas de Supabase:
   - `NEXT_PUBLIC_SUPABASE_URL`
-  - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+  - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 
 ## Stack definitivo
 

@@ -16,6 +16,7 @@ export interface NavItem {
     | "clipboard-list"
     | "shopping-cart"
     | "package-plus"
+    | "scan-barcode"
     | "shield-check"
     | "factory"
     | "calculator"
@@ -56,6 +57,25 @@ export const NAV_ITEMS: NavItem[] = [
       "Diseño mobile-first con accesos rápidos para planta y depósito",
     ],
     tables: ["materials", "alerts", "production_orders", "purchase_orders", "audit_logs"],
+  },
+  {
+    id: "escanear",
+    href: "/escanear",
+    label: "Escanear código",
+    shortLabel: "Escanear",
+    group: "Operación",
+    groupIndex: 1,
+    icon: "scan-barcode",
+    shortcut: "G X",
+    stage: 1,
+    description:
+      "Herramienta principal en móvil para leer QR y códigos de barras de materiales o ubicaciones.",
+    plannedCapabilities: [
+      "Lectura con cámara trasera (QR, EAN-13, Code-128, Code-39) y lectores Bluetooth/USB",
+      "Búsqueda unificada en materiales, códigos alternativos y ubicaciones de depósito",
+      "Accesos directos inmediatos para consultar stock, transferir o recibir",
+    ],
+    tables: ["materials", "material_alt_codes", "locations", "material_locations"],
   },
   {
     id: "alertas",
