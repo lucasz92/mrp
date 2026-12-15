@@ -23,7 +23,7 @@ export default async function ImportPage() {
   const { data: batches } = await supabase
     .from("import_batches")
     .select(
-      "id, file_name, status, total_rows, created_count, updated_count, unchanged_count, skipped_count, error_count, created_at, reverted_at"
+      "id, file_name, import_kind, status, total_rows, created_count, updated_count, unchanged_count, skipped_count, error_count, created_at, reverted_at"
     )
     .order("created_at", { ascending: false })
     .limit(50);
