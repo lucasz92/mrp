@@ -366,7 +366,8 @@ export function ImportWorkspace({
   const [updateExisting, setUpdateExisting] = React.useState(false);
   const [batches, setBatches] = React.useState(initialBatches);
   const [loading, setLoading] = React.useState(false);
-  const [applying, setApplying] = React.useState(false);
+  const [operation, setOperation] = React.useState<"simulation" | "apply" | null>(null);
+  const applying = operation !== null;
   const [reverting, setReverting] = React.useState<string | null>(null);
   const [outcome, setOutcome] = React.useState<ImportOutcome | null>(null);
   const [notice, setNotice] = React.useState<{ tone: "success" | "error"; text: string } | null>(null);
@@ -449,7 +450,7 @@ export function ImportWorkspace({
 
   const simulateImport = async () => {
     if (!rawRows.length) return;
-    setApplying(true);
+    setOperation("simulation");
     setNotice(null);
     try {
       const rows = toImportRows(previewRows);
@@ -486,7 +487,7 @@ export function ImportWorkspace({
         text: error instanceof Error ? error.message : "No se pudo simular la importación.",
       });
     } finally {
-      setApplying(false);
+      setOperation(null);
     }
   };
 
@@ -526,7 +527,7 @@ export function ImportWorkspace({
 
   const applyImport = async () => {
     if (!rawRows.length || invalidRows.length) return;
-    setApplying(true);
+    setOperation("apply");
     setNotice(null);
     try {
       const rows = toImportRows(previewRows);
@@ -582,7 +583,7 @@ export function ImportWorkspace({
         text: error instanceof Error ? error.message : "No se pudo aplicar la importación.",
       });
     } finally {
-      setApplying(false);
+      setOperation(null);
     }
   };
 
@@ -797,11 +798,18 @@ export function ImportWorkspace({
                   onClick={simulateImport}
                   disabled={!canWrite || applying}
                 >
-                  {applying ? "Procesando..." : "Simular sin guardar"}
+                  {operation === "simulation" ? "Simulando..." : "Simular sin guardar"}
                 </Button>
                 <Button onClick={applyImport} disabled={!canWrite || applying || invalidRows.length > 0 || outcome?.mode === "applied"}>
-                  {applying ? "Aplicando..." : outcome?.mode === "applied" ? "Importación aplicada" : "Aplicar importación"}
+                  {operation === "apply" ? `Aplicando ${previewRows.length} filas…` : outcome?.mode === "applied" ? "Importación aplicada" : "Aplicar importación"}
                 </Button>
+                {operation && (
+                  <p className="w-full text-xs text-muted-foreground sm:text-right" aria-live="polite">
+                    {operation === "apply"
+                      ? "Se procesa en una sola transacción. Esperá el resultado antes de reintentar."
+                      : "La simulación valida todas las filas sin guardar cambios."}
+                  </p>
+                )}
               </div>
             </div>
             <div className="max-h-[420px] overflow-auto">
