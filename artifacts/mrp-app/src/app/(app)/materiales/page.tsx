@@ -4,6 +4,7 @@ import { MaterialsWorkspace } from "@/components/materials/materials-workspace";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
+const STOCK_LOOKUP_BATCH_SIZE = 100;
 
 export default async function MaterialsPage() {
   const supabase = await createClient();
@@ -63,12 +64,24 @@ export default async function MaterialsPage() {
   }
 
   const materialIds = (materials ?? []).map((material) => material.id);
-  const { data: stockRows, error: stockError } = materialIds.length
-    ? await supabase
-        .from("v_material_stock_summary")
-        .select("material_id, physical_stock, available_stock")
-        .in("material_id", materialIds)
-    : { data: [], error: null };
+  const stockResults = await Promise.all(
+    Array.from(
+      { length: Math.ceil(materialIds.length / STOCK_LOOKUP_BATCH_SIZE) },
+      (_, index) =>
+        supabase
+          .from("v_material_stock_summary")
+          .select("material_id, physical_stock, available_stock")
+          .in(
+            "material_id",
+            materialIds.slice(
+              index * STOCK_LOOKUP_BATCH_SIZE,
+              (index + 1) * STOCK_LOOKUP_BATCH_SIZE
+            )
+          )
+    )
+  );
+  const stockError = stockResults.find((result) => result.error)?.error ?? null;
+  const stockRows = stockResults.flatMap((result) => result.data ?? []);
 
   if (stockError) {
     return (
