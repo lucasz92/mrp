@@ -5,7 +5,7 @@ alter table public.profiles
   drop constraint if exists profiles_role_check;
 
 update public.profiles
-set role = case when role = 'admin' then 'admin' else 'consulta' end;
+set role = case when role in ('admin', 'operador') then role else 'consulta' end;
 
 alter table public.profiles
   alter column role set default 'consulta',
