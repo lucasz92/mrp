@@ -75,6 +75,7 @@ begin
   ]
   loop
     execute format('drop policy if exists "%I_write_roles" on public.%I;', tbl, tbl);
+    execute format('drop policy if exists "%I_write_admin_operator" on public.%I;', tbl, tbl);
     execute format(
       'create policy "%I_write_admin_operator" on public.%I for all to authenticated using (public.has_role(array[''admin'', ''operador''])) with check (public.has_role(array[''admin'', ''operador'']));',
       tbl, tbl
