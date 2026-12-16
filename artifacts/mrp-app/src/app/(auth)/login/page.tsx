@@ -99,7 +99,7 @@ export default function LoginPage() {
             <CardTitle>
               {mode === "signin" ? "Iniciar sesión" : "Recuperar contraseña"}
             </CardTitle>
-            <span className="flex items-center gap-1.5 rounded-full border border-[#ccebd9] bg-[#f0fbf5] px-2.5 py-1 text-[10px] font-medium text-[#16875b]">
+            <span className="flex items-center gap-1.5 rounded-full border border-[#ccebd9] bg-[#f0fbf5] px-2.5 py-1 text-xs font-medium text-[#16875b]">
               <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Acceso seguro
             </span>
           </CardHeader>

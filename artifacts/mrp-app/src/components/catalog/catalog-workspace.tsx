@@ -300,7 +300,7 @@ export function CatalogWorkspace({
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-brand-strong">{config.eyebrow}</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.11em] text-muted-foreground">{config.eyebrow}</p>
           <h1 className="text-2xl font-semibold tracking-[-0.035em] text-foreground lg:text-3xl">{config.plural}</h1>
           <p className="mt-1 text-sm text-muted-foreground">{config.description}</p>
         </div>
@@ -327,7 +327,7 @@ export function CatalogWorkspace({
         {filteredRows.length ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="bg-[#f8f9fa] text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+              <thead className="bg-[#f8f9fa] text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 <tr>{config.columns.map((column) => <th key={column.key} className="px-5 py-3">{column.label}</th>)}<th className="px-5 py-3">Estado</th>{canWrite && <th className="px-5 py-3 text-right">Acciones</th>}</tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -339,7 +339,7 @@ export function CatalogWorkspace({
                         : row[column.key];
                       return <td key={column.key} className="max-w-[280px] px-5 py-3 text-xs text-foreground"><span className={column.key === "code" ? "font-mono font-semibold" : ""}>{value === null || value === "" || value === undefined ? "—" : String(value)}</span></td>;
                     })}
-                    <td className="px-5 py-3"><span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ${row.active ? "bg-brand-soft text-[#205b31]" : "bg-secondary text-muted-foreground"}`}><span className={`h-1.5 w-1.5 rounded-full ${row.active ? "bg-brand" : "bg-[#a0a7ae]"}`} />{row.active ? "Activo" : "Inactivo"}</span></td>
+                    <td className="px-5 py-3"><span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${row.active ? "bg-brand-soft text-[#205b31]" : "bg-secondary text-muted-foreground"}`}><span className={`h-1.5 w-1.5 rounded-full ${row.active ? "bg-brand" : "bg-[#a0a7ae]"}`} />{row.active ? "Activo" : "Inactivo"}</span></td>
                     {canWrite && <td className="px-5 py-3 text-right"><div className="inline-flex gap-2"><Button variant="outline" size="sm" onClick={() => openEdit(row)}>Editar</Button><Button variant="ghost" size="sm" onClick={() => toggleActive(row)}>{row.active ? "Desactivar" : "Activar"}</Button></div></td>}
                   </tr>
                 ))}

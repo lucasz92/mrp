@@ -302,7 +302,7 @@ export function CodeScanner() {
 
               {/* Controles flotantes */}
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-                <span className="bg-[#14171a]/90 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-white">
+                <span className="bg-[#14171a]/90 px-2.5 py-1 font-mono text-xs uppercase tracking-wider text-white">
                   {detectorSupported
                     ? "Apuntá al QR o código de barras"
                     : "Cámara activa · Ingresá el código abajo"}
@@ -447,7 +447,7 @@ export function CodeScanner() {
                     )}
                   </div>
                   <div className="text-right">
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                       Stock físico
                     </div>
                     <div className="font-mono text-2xl font-bold text-foreground">
@@ -461,7 +461,7 @@ export function CodeScanner() {
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 border border-border bg-background p-3 text-xs">
                   <div>
-                    <span className="block font-mono text-[10px] uppercase text-muted-foreground">
+                    <span className="block font-mono text-xs uppercase text-muted-foreground">
                       Mínimo / Máximo
                     </span>
                     <strong className="font-mono text-foreground">
@@ -470,7 +470,7 @@ export function CodeScanner() {
                     </strong>
                   </div>
                   <div>
-                    <span className="block font-mono text-[10px] uppercase text-muted-foreground">
+                    <span className="block font-mono text-xs uppercase text-muted-foreground">
                       Ubicación
                     </span>
                     <strong className="font-mono text-foreground">
@@ -478,7 +478,7 @@ export function CodeScanner() {
                     </strong>
                   </div>
                   <div className="col-span-2 sm:col-span-1">
-                    <span className="block font-mono text-[10px] uppercase text-muted-foreground">
+                    <span className="block font-mono text-xs uppercase text-muted-foreground">
                       Proveedor
                     </span>
                     <strong className="text-foreground">
@@ -553,7 +553,7 @@ export function CodeScanner() {
                 </div>
 
                 <div>
-                  <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-2">
+                  <div className="font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
                     Contenido en esta ubicación ({result.items.length})
                   </div>
                   {result.items.length === 0 ? (
@@ -612,7 +612,7 @@ export function CodeScanner() {
         <Card>
           <CardHeader>
             <CardTitle>Últimas lecturas de esta sesión</CardTitle>
-            <span className="font-mono text-[11px] text-muted-foreground">
+            <span className="font-mono text-xs text-muted-foreground">
               {recent.length}
             </span>
           </CardHeader>
@@ -640,7 +640,7 @@ export function CodeScanner() {
                         </div>
                       </div>
                     </div>
-                    <span className="font-mono text-[11px] text-muted-foreground shrink-0">
+                    <span className="font-mono text-xs text-muted-foreground shrink-0">
                       {item.time}
                     </span>
                   </button>

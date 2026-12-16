@@ -162,7 +162,7 @@ export default async function DashboardPage() {
       {/* Encabezado de página */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-brand-strong">
+          <div className="mb-2 text-xs font-semibold uppercase tracking-[0.11em] text-muted-foreground">
             01 · Operación
           </div>
           <h1 className="text-2xl font-semibold tracking-[-0.035em] text-foreground lg:text-3xl">
@@ -264,7 +264,7 @@ export default async function DashboardPage() {
           href="/materiales"
           className="group flex flex-col gap-1 rounded-xl border border-border bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.035)] transition-all hover:-translate-y-0.5 hover:border-[#c9d6ce] hover:shadow-md"
         >
-          <span className="text-[11px] font-medium uppercase tracking-[0.07em] text-muted-foreground">
+          <span className="text-xs font-medium uppercase tracking-[0.07em] text-muted-foreground">
             Materiales en maestro
           </span>
           <span className="mt-1 text-[34px] font-semibold leading-none tracking-[-0.05em] text-foreground">
@@ -279,7 +279,7 @@ export default async function DashboardPage() {
           href="/produccion"
           className="group flex flex-col gap-1 rounded-xl border border-border bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.035)] transition-all hover:-translate-y-0.5 hover:border-[#c9d6ce] hover:shadow-md"
         >
-          <span className="text-[11px] font-medium uppercase tracking-[0.07em] text-muted-foreground">
+          <span className="text-xs font-medium uppercase tracking-[0.07em] text-muted-foreground">
             Órdenes abiertas
           </span>
           <span className="mt-1 text-[34px] font-semibold leading-none tracking-[-0.05em] text-foreground">
@@ -294,7 +294,7 @@ export default async function DashboardPage() {
           href="/reposicion"
           className="group flex flex-col gap-1 rounded-xl border border-border bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.035)] transition-all hover:-translate-y-0.5 hover:border-[#c9d6ce] hover:shadow-md"
         >
-          <span className="text-[11px] font-medium uppercase tracking-[0.07em] text-muted-foreground">
+          <span className="text-xs font-medium uppercase tracking-[0.07em] text-muted-foreground">
             Bajo mínimo
           </span>
           <span
@@ -315,7 +315,7 @@ export default async function DashboardPage() {
           href="/compras"
           className="group flex flex-col gap-1 rounded-xl border border-border bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.035)] transition-all hover:-translate-y-0.5 hover:border-[#c9d6ce] hover:shadow-md"
         >
-          <span className="text-[11px] font-medium uppercase tracking-[0.07em] text-muted-foreground">
+          <span className="text-xs font-medium uppercase tracking-[0.07em] text-muted-foreground">
             Compras atrasadas
           </span>
           <span
@@ -399,7 +399,7 @@ export default async function DashboardPage() {
           <Card>
             <CardHeader>
               <CardTitle>Accesos directos a módulos</CardTitle>
-              <span className="font-mono text-[11px] text-muted-foreground">
+              <span className="font-mono text-xs text-muted-foreground">
                 Maestro único compartido
               </span>
             </CardHeader>
@@ -450,7 +450,7 @@ export default async function DashboardPage() {
                           <span className="text-[13px] font-bold text-foreground truncate">
                             {item.title}
                           </span>
-                          <span className="font-mono text-[10px] text-muted-foreground shrink-0">
+                          <span className="font-mono text-xs text-muted-foreground shrink-0">
                             {item.stage}
                           </span>
                         </div>
@@ -557,7 +557,7 @@ export default async function DashboardPage() {
                           {entry.summary}
                         </span>
                       </div>
-                      <time className="shrink-0 font-mono text-[11px] text-muted-foreground">
+                      <time className="shrink-0 font-mono text-xs text-muted-foreground">
                         {formatDateTime(entry.created_at)}
                       </time>
                     </li>

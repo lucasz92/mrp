@@ -301,7 +301,7 @@ export function InventoryWorkspace({
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-brand-strong">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.11em] text-muted-foreground">
             Control de existencias
           </p>
           <h1 className="text-2xl font-semibold tracking-[-0.035em] text-foreground lg:text-3xl">
@@ -398,7 +398,7 @@ export function InventoryWorkspace({
           filteredBalances.length ? (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[780px] text-left text-sm">
-                <thead className="bg-[#f8f9fa] text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                <thead className="bg-[#f8f9fa] text-xs font-medium uppercase tracking-wide text-muted-foreground">
                   <tr>
                     <th className="px-5 py-3">Material</th>
                     <th className="px-5 py-3">Depósito / ubicación</th>
@@ -446,7 +446,7 @@ export function InventoryWorkspace({
         ) : filteredMovements.length ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="bg-[#f8f9fa] text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+              <thead className="bg-[#f8f9fa] text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 <tr>
                   <th className="px-5 py-3">Fecha</th>
                   <th className="px-5 py-3">Material</th>
@@ -474,7 +474,7 @@ export function InventoryWorkspace({
                       </td>
                       <td className="px-5 py-3 text-xs text-muted-foreground">
                         <div className="max-w-[220px] truncate">{row.reason || "—"}</div>
-                        {row.reference_code && <div className="mt-0.5 font-mono text-[10px]">Ref. {row.reference_code}</div>}
+                        {row.reference_code && <div className="mt-0.5 font-mono text-xs">Ref. {row.reference_code}</div>}
                       </td>
                     </tr>
                   );
@@ -590,7 +590,7 @@ export function InventoryWorkspace({
                   onChange={(event) => setField("quantity", event.target.value)}
                   placeholder={mode === "ajuste" ? "Ej. 2 o -1.5" : "0"}
                 />
-                {mode === "ajuste" && <p className="text-[11px] text-muted-foreground">Usá un valor negativo para descontar del saldo.</p>}
+                {mode === "ajuste" && <p className="text-xs text-muted-foreground">Usá un valor negativo para descontar del saldo.</p>}
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="movement-reference">Referencia (opcional)</Label>

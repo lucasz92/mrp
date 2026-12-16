@@ -56,7 +56,7 @@ export default async function SettingsPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-brand-strong">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.11em] text-muted-foreground">
           Administración
         </p>
         <h1 className="text-2xl font-semibold tracking-tight lg:text-3xl">

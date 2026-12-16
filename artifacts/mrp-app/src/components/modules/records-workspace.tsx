@@ -52,7 +52,7 @@ export function RecordsWorkspace({
     </header>
     <div className="overflow-x-auto rounded-xl border bg-white shadow-sm">
       <table className="w-full min-w-[760px] text-left text-sm">
-        <thead className="bg-secondary/70 text-[11px] uppercase tracking-wide text-muted-foreground"><tr>{columns.map((column) => <th key={column.key} className="px-4 py-3 font-semibold">{column.label}</th>)}</tr></thead>
+        <thead className="bg-secondary/70 text-xs uppercase tracking-wide text-muted-foreground"><tr>{columns.map((column) => <th key={column.key} className="px-4 py-3 font-semibold">{column.label}</th>)}</tr></thead>
         <tbody className="divide-y divide-border">{filtered.map((row, index) => <tr key={String(row.id ?? index)} className="hover:bg-secondary/40">{columns.map(({ key }) => <td key={key} className="max-w-[360px] px-4 py-3 align-top text-foreground"><span className="line-clamp-2 break-words">{String(row[key] ?? "—")}</span></td>)}</tr>)}</tbody>
       </table>
       {filtered.length === 0 && <div className="p-12 text-center text-sm text-muted-foreground">{rows.length ? "No hay resultados para ese filtro." : emptyLabel}</div>}

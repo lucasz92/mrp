@@ -104,6 +104,8 @@ const IMPORT_LABELS: Record<ImportKind, string> = {
   bom: "Estructuras",
 };
 
+const PREVIEW_PAGE_SIZE = 100;
+
 function normalizeHeader(value: unknown) {
   return String(value ?? "")
     .normalize("NFD")
@@ -368,6 +370,7 @@ export function ImportWorkspace({
   const [reverting, setReverting] = React.useState<string | null>(null);
   const [outcome, setOutcome] = React.useState<ImportOutcome | null>(null);
   const [notice, setNotice] = React.useState<{ tone: "success" | "error"; text: string } | null>(null);
+  const [previewPage, setPreviewPage] = React.useState(0);
   const fields = IMPORT_FIELDS[kind];
   const headers = rawRows.length ? Object.keys(rawRows[0]) : [];
 
@@ -392,7 +395,15 @@ export function ImportWorkspace({
     return duplicates;
   }, [previewRows, kind]);
 
-  const invalidRows = previewRows.filter((row) => row.issues.length || duplicateRows.has(row.rowNumber));
+  const invalidRows = React.useMemo(
+    () => previewRows.filter((row) => row.issues.length || duplicateRows.has(row.rowNumber)),
+    [previewRows, duplicateRows]
+  );
+  const previewPageCount = Math.max(1, Math.ceil(previewRows.length / PREVIEW_PAGE_SIZE));
+  const visiblePreviewRows = previewRows.slice(
+    previewPage * PREVIEW_PAGE_SIZE,
+    (previewPage + 1) * PREVIEW_PAGE_SIZE
+  );
 
   React.useEffect(() => {
     setMapping({});
@@ -400,6 +411,7 @@ export function ImportWorkspace({
     setFileName("");
     setUpdateExisting(false);
     setNotice(null);
+    setPreviewPage(0);
   }, [kind]);
 
   const loadFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -415,6 +427,7 @@ export function ImportWorkspace({
       if (rows.length > 10000) throw new Error("El archivo supera el máximo de 10.000 filas.");
       const fileHeaders = Object.keys(rows[0]);
       setRawRows(rows);
+      setPreviewPage(0);
       setFileName(file.name);
       setMapping(autoMap(fileHeaders, fields));
       setNotice({
@@ -618,7 +631,7 @@ export function ImportWorkspace({
   return (
     <div className="space-y-6">
       <header>
-        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-brand-strong">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.11em] text-muted-foreground">
           Datos y control
         </p>
         <h1 className="text-2xl font-semibold tracking-tight lg:text-3xl">Importar datos</h1>
@@ -805,7 +818,7 @@ export function ImportWorkspace({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
-                  {previewRows.map((row) => {
+                  {visiblePreviewRows.map((row) => {
                     const duplicate = duplicateRows.has(row.rowNumber);
                     return (
                       <tr key={row.rowNumber} className={row.issues.length || duplicate ? "bg-[#fff8f7]" : ""}>
@@ -827,6 +840,33 @@ export function ImportWorkspace({
                   })}
                 </tbody>
               </table>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3">
+              <p className="text-xs text-muted-foreground" aria-live="polite">
+                Filas {previewRows.length ? previewPage * PREVIEW_PAGE_SIZE + 1 : 0}–{Math.min((previewPage + 1) * PREVIEW_PAGE_SIZE, previewRows.length)} de {previewRows.length}
+                <span className="ml-2">· Página {previewPage + 1} de {previewPageCount}</span>
+                <span className="ml-2">· Se incluyen todas las filas al importar</span>
+              </p>
+              <div className="flex gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setPreviewPage((page) => Math.max(0, page - 1))}
+                  disabled={previewPage === 0}
+                >
+                  Anterior
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setPreviewPage((page) => Math.min(previewPageCount - 1, page + 1))}
+                  disabled={previewPage >= previewPageCount - 1}
+                >
+                  Siguiente
+                </Button>
+              </div>
             </div>
           </section>
 

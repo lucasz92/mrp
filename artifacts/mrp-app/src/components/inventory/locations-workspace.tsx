@@ -210,7 +210,7 @@ export function LocationsWorkspace({
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-brand-strong">Organización del depósito</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.11em] text-muted-foreground">Organización del depósito</p>
           <h1 className="text-2xl font-semibold tracking-[-0.035em] text-foreground lg:text-3xl">Ubicaciones físicas</h1>
           <p className="mt-1 text-sm text-muted-foreground">Administrá sectores, posiciones, capacidades y restricciones de almacenamiento.</p>
         </div>
@@ -232,7 +232,7 @@ export function LocationsWorkspace({
         {filteredRows.length ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-left text-sm">
-              <thead className="bg-[#f8f9fa] text-[11px] font-medium uppercase tracking-wide text-muted-foreground"><tr><th className="px-5 py-3">Código / nombre</th><th className="px-5 py-3">Depósito y superior</th><th className="px-5 py-3">Sector / pañol</th><th className="px-5 py-3">Tipo</th><th className="px-5 py-3">Capacidad</th><th className="px-5 py-3">Estado</th>{canWrite && <th className="px-5 py-3 text-right">Acciones</th>}</tr></thead>
+              <thead className="bg-[#f8f9fa] text-xs font-medium uppercase tracking-wide text-muted-foreground"><tr><th className="px-5 py-3">Código / nombre</th><th className="px-5 py-3">Depósito y superior</th><th className="px-5 py-3">Sector / pañol</th><th className="px-5 py-3">Tipo</th><th className="px-5 py-3">Capacidad</th><th className="px-5 py-3">Estado</th>{canWrite && <th className="px-5 py-3 text-right">Acciones</th>}</tr></thead>
               <tbody className="divide-y divide-border">{filteredRows.map((row) => <tr key={row.id} className="transition-colors hover:bg-[#f9fbfa]"><td className="px-5 py-3"><div className="font-mono text-xs font-semibold">{row.code}</div><div className="mt-0.5 text-xs text-muted-foreground">{row.name}</div></td><td className="px-5 py-3"><div className="text-xs">{row.warehouse_name}</div><div className="mt-0.5 text-xs text-muted-foreground">Superior: {row.parent_name ?? "—"}</div></td><td className="px-5 py-3 text-xs">{[row.sector, row.panol].filter(Boolean).join(" · ") || "—"}</td><td className="px-5 py-3 text-xs">{LOCATION_TYPES.find(([value]) => value === row.location_type)?.[1] ?? row.location_type}</td><td className="px-5 py-3 text-xs">{row.max_capacity === null ? "Sin límite" : `${row.max_capacity} ${row.capacity_unit ?? ""}`}</td><td className="px-5 py-3"><Badge variant={row.active ? "ok" : "default"}>{row.active ? "Activa" : "Inactiva"}</Badge></td>{canWrite && <td className="px-5 py-3 text-right"><div className="inline-flex gap-2"><Button variant="outline" size="sm" onClick={() => openEdit(row)}>Editar</Button><Button variant="ghost" size="sm" onClick={() => toggleActive(row)}>{row.active ? "Desactivar" : "Activar"}</Button></div></td>}</tr>)}</tbody>
             </table>
           </div>

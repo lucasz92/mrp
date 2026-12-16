@@ -330,7 +330,7 @@ export function MaterialsWorkspace({
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-brand-strong">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.11em] text-brand-strong">
             Maestro único
           </p>
           <h1 className="text-2xl font-semibold tracking-tight text-foreground lg:text-3xl">
@@ -598,7 +598,7 @@ export function MaterialsWorkspace({
                 <Input aria-label="Código de nueva categoría" required maxLength={50} placeholder="Código, ej. CAT-01" value={categoryDraft.code} onChange={(event) => setCategoryDraft((draft) => ({ ...draft, code: event.target.value }))} />
                 <Input aria-label="Nombre de nueva categoría" required maxLength={120} placeholder="Nombre de categoría" value={categoryDraft.name} onChange={(event) => setCategoryDraft((draft) => ({ ...draft, name: event.target.value }))} />
                 <div className="sm:col-span-2 flex flex-wrap items-center gap-2">
-                  <div className="min-w-[220px] flex-1 space-y-1"><Label htmlFor="new-category-parent" className="text-[11px]">Categoría superior</Label><SelectValue id="new-category-parent" value={categoryDraft.parent_id} options={categoryOptions} onChange={(parent_id) => setCategoryDraft((draft) => ({ ...draft, parent_id }))} emptyLabel="Sin categoría superior" hierarchical /></div>
+                  <div className="min-w-[220px] flex-1 space-y-1"><Label htmlFor="new-category-parent" className="text-xs">Categoría superior</Label><SelectValue id="new-category-parent" value={categoryDraft.parent_id} options={categoryOptions} onChange={(parent_id) => setCategoryDraft((draft) => ({ ...draft, parent_id }))} emptyLabel="Sin categoría superior" hierarchical /></div>
                   <Button type="button" size="sm" onClick={createCategory} disabled={categorySaving || !canWrite}>{categorySaving ? "Creando…" : "Crear y seleccionar"}</Button>
                 </div>
                 {categoryError && <p role="alert" className="sm:col-span-2 text-xs text-red-700">{categoryError}</p>}
@@ -716,7 +716,7 @@ function StockStatus({ material }: { material: MaterialRow }) {
   if (!material.active) label = "Inactivo";
 
   return (
-    <span className={`inline-flex rounded-full border px-2 py-0.5 text-[11px] font-medium ${color}`}>
+    <span className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-medium ${color}`}>
       {label}
     </span>
   );
