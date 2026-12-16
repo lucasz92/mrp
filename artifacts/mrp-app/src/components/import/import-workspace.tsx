@@ -3,6 +3,7 @@
 import * as React from "react";
 import { AlertCircle, Check, Download, FileSpreadsheet, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { validateXlsxArchive } from "@/lib/imports/xlsx-archive";
 import { createClient } from "@/lib/supabase/client";
 
 type RawRow = Record<string, unknown>;
@@ -183,9 +184,12 @@ async function parseWorkbook(file: File): Promise<RawRow[]> {
   if (!file.name.toLowerCase().endsWith(".xlsx")) {
     throw new Error("Formato no compatible. Guardá el archivo como XLSX o CSV.");
   }
+  const workbookData = await file.arrayBuffer();
+  const bytes = new Uint8Array(workbookData);
+  validateXlsxArchive(bytes);
   const ExcelJS = await import("exceljs");
   const workbook = new ExcelJS.Workbook();
-  await workbook.xlsx.load(await file.arrayBuffer());
+  await workbook.xlsx.load(workbookData);
   const worksheet = workbook.worksheets[0];
   if (!worksheet) return [];
   const headers = (worksheet.getRow(1).values as unknown[]).slice(1).map((value, index) =>

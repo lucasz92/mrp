@@ -15,7 +15,8 @@ export async function updateSession(request: NextRequest) {
     pathname === "/login" ||
     pathname === "/reset-password" ||
     pathname.startsWith("/auth/callback");
-  const isApiRoute = pathname.startsWith("/api/");
+  const isApiRoute =
+    pathname.startsWith("/api/") || pathname.startsWith("/mrp-api/");
 
   if (!isSupabaseConfigured()) {
     if (isPublicRoute) return NextResponse.next({ request });

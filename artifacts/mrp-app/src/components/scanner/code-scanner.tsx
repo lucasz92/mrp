@@ -116,7 +116,7 @@ export function CodeScanner() {
     setSearching(true);
     setManualCode(code);
     try {
-      const res = await fetch(`/api/scan?code=${encodeURIComponent(code)}`);
+      const res = await fetch(`/mrp-api/scan?code=${encodeURIComponent(code)}`);
       const data = (await res.json()) as ScanResponse;
       setResult(data);
 

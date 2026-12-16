@@ -38,7 +38,7 @@ export function UserManagement({
     setNotice(null);
     setSending(true);
     try {
-      const response = await fetch("/api/admin/invite", {
+      const response = await fetch("/mrp-api/admin/invite", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ email, fullName, role }),
