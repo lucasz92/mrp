@@ -301,7 +301,7 @@ export function InventoryWorkspace({
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#138355]">
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-brand-strong">
             Control de existencias
           </p>
           <h1 className="text-2xl font-semibold tracking-[-0.035em] text-foreground lg:text-3xl">
@@ -329,7 +329,7 @@ export function InventoryWorkspace({
           className={`rounded-lg border px-4 py-3 text-sm ${
             notice.tone === "error"
               ? "border-[#f1c5c2] bg-white text-[#923b36]"
-              : "border-[#b7d8c5] bg-white text-[#1f5a3b]"
+              : "border-[#b8d9bd] bg-brand-soft text-[#205b31]"
           }`}
         >
           {notice.text}
@@ -612,7 +612,7 @@ export function InventoryWorkspace({
                   maxLength={500}
                   rows={3}
                   placeholder="Describí por qué cambia el saldo"
-                  className="w-full resize-y rounded-md border border-input bg-white px-3 py-2 text-sm outline-none focus:border-[#62b995] focus:ring-3 focus:ring-[#3ecf8e]/15"
+                  className="w-full resize-y rounded-md border border-input bg-card px-3 py-2 text-sm outline-none focus:border-brand-strong focus:ring-3 focus:ring-brand/15"
                 />
               </div>
             </div>

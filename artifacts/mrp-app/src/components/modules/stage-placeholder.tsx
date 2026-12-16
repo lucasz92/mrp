@@ -10,7 +10,7 @@ export function StagePlaceholder({ item }: { item: NavItem }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#138355]">
+          <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-brand-strong">
             0{item.groupIndex} · {item.group}
           </div>
           <h1 className="text-2xl font-semibold tracking-[-0.035em] text-foreground lg:text-3xl">
@@ -35,7 +35,7 @@ export function StagePlaceholder({ item }: { item: NavItem }) {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <CheckSquare className="h-4 w-4 text-[#1C9B68]" />
+              <CheckSquare className="h-4 w-4 text-brand-strong" />
               Alcance planificado del módulo
             </CardTitle>
           </CardHeader>
@@ -46,7 +46,7 @@ export function StagePlaceholder({ item }: { item: NavItem }) {
                   key={cap}
                   className="flex items-start gap-2.5 border-b border-[#e9edf1] pb-2.5 last:border-0 last:pb-0"
                 >
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#1C9B68]" />
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-brand" />
                   <span>{cap}</span>
                 </li>
               ))}
@@ -57,7 +57,7 @@ export function StagePlaceholder({ item }: { item: NavItem }) {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Database className="h-4 w-4 text-[#1C9B68]" />
+              <Database className="h-4 w-4 text-brand-strong" />
               Tablas compartidas en PostgreSQL
             </CardTitle>
           </CardHeader>
@@ -78,7 +78,7 @@ export function StagePlaceholder({ item }: { item: NavItem }) {
               ))}
             </div>
             <div className="flex items-center gap-2.5 border-l-4 border-[#14171a] bg-secondary px-3.5 py-2.5 text-xs text-foreground">
-              <Layers className="h-4 w-4 shrink-0 text-[#1C9B68]" />
+              <Layers className="h-4 w-4 shrink-0 text-brand-strong" />
               <span>
                 En la Etapa 1 quedó lista la estructura base, autenticación y
                 navegación. Este módulo se implementará y verificará en la{" "}

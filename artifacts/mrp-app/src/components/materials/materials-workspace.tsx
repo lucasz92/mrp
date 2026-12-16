@@ -330,7 +330,7 @@ export function MaterialsWorkspace({
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#138355]">
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-brand-strong">
             Maestro único
           </p>
           <h1 className="text-2xl font-semibold tracking-tight text-foreground lg:text-3xl">
@@ -354,7 +354,7 @@ export function MaterialsWorkspace({
           className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm ${
             notice.tone === "error"
               ? "border-[#f1c5c2] bg-white text-[#923b36]"
-              : "border-[#b7d8c5] bg-white text-[#1f5a3b]"
+              : "border-[#b8d9bd] bg-brand-soft text-[#205b31]"
           }`}
         >
           {notice.tone === "error" ? (
@@ -513,7 +513,7 @@ export function MaterialsWorkspace({
                     id="material-stock-unit"
                     value={stockUnitIsPreset ? values.stock_unit : "__custom__"}
                     onChange={(event) => updateValue("stock_unit", event.target.value === "__custom__" ? (stockUnitIsPreset ? "" : values.stock_unit) : event.target.value)}
-                    className="h-10 w-full rounded-md border border-input bg-white px-3 text-[13px] text-foreground transition-colors focus-visible:outline-none focus-visible:border-[#62b995] focus-visible:ring-3 focus-visible:ring-[#3ecf8e]/15"
+                    className="h-10 w-full rounded-md border border-input bg-card px-3 text-[13px] text-foreground transition-colors focus-visible:outline-none focus-visible:border-brand-strong focus-visible:ring-3 focus-visible:ring-brand/15"
                   >
                     {STOCK_UNITS.map((group) => <optgroup key={group.group} label={group.group}>{group.values.map(([code, label]) => <option key={code} value={code}>{code} · {label}</option>)}</optgroup>)}
                     <option value="__custom__">Otra unidad…</option>
@@ -534,7 +534,7 @@ export function MaterialsWorkspace({
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <Label htmlFor="material-category-select">Categoría</Label>
-                  {canWrite && <button type="button" onClick={() => { setQuickCategoryOpen((open) => !open); setCategoryError(""); }} className="text-xs font-medium text-[#138355] transition-colors hover:text-[#0b6841]">{quickCategoryOpen ? "Cerrar" : "+ Nueva categoría"}</button>}
+                  {canWrite && <button type="button" onClick={() => { setQuickCategoryOpen((open) => !open); setCategoryError(""); }} className="text-xs font-medium text-brand-strong transition-colors hover:text-[#1d6533]">{quickCategoryOpen ? "Cerrar" : "+ Nueva categoría"}</button>}
                 </div>
                 <SelectValue
                   id="material-category-select"
@@ -617,7 +617,7 @@ export function MaterialsWorkspace({
                 type="checkbox"
                 checked={values.active}
                 onChange={(event) => updateValue("active", event.target.checked)}
-                className="accent-[#1C9B68]"
+                 className="accent-brand"
               />
               Material activo
             </label>
@@ -682,7 +682,7 @@ function SelectValue({
       id={id}
       value={value}
       onChange={(event) => onChange(event.target.value)}
-      className="h-9 w-full rounded-md border border-input bg-white px-3 text-sm"
+      className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm"
     >
       <option value="">{emptyLabel}</option>
       {options.map((option) => (
@@ -696,7 +696,7 @@ function SelectValue({
 
 function StockStatus({ material }: { material: MaterialRow }) {
   let label = "Normal";
-  let color = "border-[#b7d8c5] bg-[#eaf7f0] text-[#216b49]";
+  let color = "border-[#b8d9bd] bg-brand-soft text-[#205b31]";
   if (material.available_stock <= 0) {
     label = "Sin stock";
     color = "border-[#f1c5c2] bg-[#fff0ef] text-[#923b36]";

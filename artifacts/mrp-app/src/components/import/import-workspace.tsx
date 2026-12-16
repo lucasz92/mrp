@@ -618,7 +618,7 @@ export function ImportWorkspace({
   return (
     <div className="space-y-6">
       <header>
-        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#138355]">
+        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-brand-strong">
           Datos y control
         </p>
         <h1 className="text-2xl font-semibold tracking-tight lg:text-3xl">Importar datos</h1>
@@ -633,7 +633,7 @@ export function ImportWorkspace({
           className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm ${
             notice.tone === "error"
               ? "border-[#f1c5c2] bg-white text-[#923b36]"
-              : "border-[#b7d8c5] bg-white text-[#1f5a3b]"
+              : "border-[#b8d9bd] bg-brand-soft text-[#205b31]"
           }`}
         >
           {notice.tone === "error" ? <AlertCircle className="h-4 w-4" /> : <Check className="h-4 w-4" />}
@@ -676,7 +676,7 @@ export function ImportWorkspace({
           <h2 className="font-semibold">2. Seleccionar archivo</h2>
         </div>
         <label className="flex cursor-pointer flex-wrap items-center gap-3 p-4">
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#eef3f0] text-[#1C9B68]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-soft text-brand-strong">
             <FileSpreadsheet className="h-5 w-5" />
           </span>
           <span className="min-w-[220px] flex-1">

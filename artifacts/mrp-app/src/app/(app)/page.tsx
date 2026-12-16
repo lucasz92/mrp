@@ -131,7 +131,7 @@ export default async function DashboardPage() {
       key: "ok",
       label: "Normal",
       count: summary.materialsNormal,
-      color: "#1C9B68",
+      color: "var(--brand)",
       href: "/materiales",
     },
     {
@@ -162,7 +162,7 @@ export default async function DashboardPage() {
       {/* Encabezado de página */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#138355]">
+          <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-brand-strong">
             01 · Operación
           </div>
           <h1 className="text-2xl font-semibold tracking-[-0.035em] text-foreground lg:text-3xl">
@@ -222,9 +222,9 @@ export default async function DashboardPage() {
                         <span
                           className={`inline-flex h-6 w-6 items-center justify-center font-mono text-xs font-bold ${
                             step.done
-                              ? "bg-[#1C9B68] text-white"
+                              ? "bg-brand text-white"
                               : isCurrent
-                                ? "bg-[#1C9B68] text-white"
+                                ? "bg-brand text-white"
                                 : "bg-[#14171a] text-white"
                           }`}
                         >
@@ -348,7 +348,7 @@ export default async function DashboardPage() {
             <CardContent>
               {alerts.length === 0 ? (
                 <div className="flex flex-col items-center justify-center gap-1.5 py-6 text-center">
-                  <CheckCircle2 className="h-7 w-7 text-[#1C9B68]" />
+                  <CheckCircle2 className="h-7 w-7 text-brand-strong" />
                   <div className="text-sm font-bold text-foreground">
                     Sin alertas pendientes
                   </div>

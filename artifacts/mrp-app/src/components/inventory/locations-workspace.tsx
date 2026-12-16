@@ -210,14 +210,14 @@ export function LocationsWorkspace({
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#138355]">Organización del depósito</p>
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-brand-strong">Organización del depósito</p>
           <h1 className="text-2xl font-semibold tracking-[-0.035em] text-foreground lg:text-3xl">Ubicaciones físicas</h1>
           <p className="mt-1 text-sm text-muted-foreground">Administrá sectores, posiciones, capacidades y restricciones de almacenamiento.</p>
         </div>
         {canWrite && <Button onClick={openNew} disabled={warehouses.length === 0}><CirclePlus className="h-4 w-4" /> Nueva ubicación</Button>}
       </header>
 
-      {notice && !dialogOpen && <div role={notice.tone === "error" ? "alert" : "status"} className={`rounded-lg border px-4 py-3 text-sm ${notice.tone === "error" ? "border-[#f1c5c2] bg-white text-[#923b36]" : "border-[#b7d8c5] bg-white text-[#1f5a3b]"}`}>{notice.text}</div>}
+      {notice && !dialogOpen && <div role={notice.tone === "error" ? "alert" : "status"} className={`rounded-lg border px-4 py-3 text-sm ${notice.tone === "error" ? "border-[#f1c5c2] bg-white text-[#923b36]" : "border-[#b8d9bd] bg-brand-soft text-[#205b31]"}`}>{notice.text}</div>}
 
       {warehouses.length === 0 && <div className="rounded-lg border border-[#e7dba8] bg-[#fffbeb] px-4 py-3 text-sm text-[#785b08]">Primero creá un depósito para poder agregar ubicaciones.</div>}
 
@@ -260,7 +260,7 @@ export function LocationsWorkspace({
               <div className="space-y-1.5"><Label htmlFor="loc-category">Categoría restringida</Label><select id="loc-category" value={form.restricted_category_id ?? ""} onChange={(event) => setField("restricted_category_id", event.target.value || null)} className="h-10 w-full rounded-md border border-input bg-white px-3 text-sm"><option value="">Sin restricción</option>{categories.map((item) => <option key={item.id} value={item.id}>{item.code} · {item.name}</option>)}</select></div>
               <div className="space-y-1.5"><Label htmlFor="loc-barcode">Código de barras</Label><Input id="loc-barcode" value={form.barcode ?? ""} onChange={(event) => setField("barcode", event.target.value)} maxLength={120} /></div>
               <div className="space-y-1.5"><Label htmlFor="loc-qr">Código QR</Label><Input id="loc-qr" value={form.qr_code ?? ""} onChange={(event) => setField("qr_code", event.target.value)} maxLength={120} /></div>
-              <div className="space-y-1.5 sm:col-span-2"><Label htmlFor="loc-notes">Notas</Label><textarea id="loc-notes" value={form.notes ?? ""} onChange={(event) => setField("notes", event.target.value)} rows={3} maxLength={1000} className="w-full resize-y rounded-md border border-input bg-white px-3 py-2 text-sm outline-none focus:border-[#62b995] focus:ring-3 focus:ring-[#3ecf8e]/15" /></div>
+              <div className="space-y-1.5 sm:col-span-2"><Label htmlFor="loc-notes">Notas</Label><textarea id="loc-notes" value={form.notes ?? ""} onChange={(event) => setField("notes", event.target.value)} rows={3} maxLength={1000} className="w-full resize-y rounded-md border border-input bg-card px-3 py-2 text-sm outline-none focus:border-brand-strong focus:ring-3 focus:ring-brand/15" /></div>
               <label className="flex items-center gap-2 rounded-lg border border-border bg-[#fafbfb] px-3 py-2.5 text-sm"><input type="checkbox" checked={form.allow_mixed_materials} onChange={(event) => setField("allow_mixed_materials", event.target.checked)} className="h-4 w-4 accent-[#16875b]" />Admite materiales mixtos</label>
               <label className="flex items-center gap-2 rounded-lg border border-border bg-[#fafbfb] px-3 py-2.5 text-sm"><input type="checkbox" checked={form.active} onChange={(event) => setField("active", event.target.checked)} className="h-4 w-4 accent-[#16875b]" />Ubicación activa</label>
             </div>

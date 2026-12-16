@@ -121,7 +121,7 @@ export function UserManagement({
           className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm ${
             notice.tone === "error"
               ? "border-[#f1c5c2] bg-white text-[#923b36]"
-              : "border-[#b7d8c5] bg-white text-[#1f5a3b]"
+              : "border-[#b8d9bd] bg-brand-soft text-[#205b31]"
           }`}
         >
           {notice.tone === "error" ? (
@@ -136,7 +136,7 @@ export function UserManagement({
       <section className="rounded-xl border border-border bg-white">
         <div className="border-b border-border p-4">
           <div className="flex items-center gap-2">
-            <MailPlus className="h-4 w-4 text-[#1C9B68]" />
+            <MailPlus className="h-4 w-4 text-brand-strong" />
             <h2 className="font-semibold">Invitar usuario</h2>
           </div>
           <p className="mt-1 text-xs text-muted-foreground">

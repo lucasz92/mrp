@@ -30,7 +30,7 @@ export default async function SettingsPage() {
   if (currentProfile?.role !== "admin" || !currentProfile.active) {
     return (
       <section className="max-w-xl rounded-xl border border-border bg-white p-6">
-        <ShieldCheck className="mb-3 h-6 w-6 text-[#1C9B68]" />
+        <ShieldCheck className="mb-3 h-6 w-6 text-brand-strong" />
         <h1 className="text-xl font-semibold">Configuración</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           La administración de usuarios está disponible solo para administradores.
@@ -56,7 +56,7 @@ export default async function SettingsPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#138355]">
+        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-brand-strong">
           Administración
         </p>
         <h1 className="text-2xl font-semibold tracking-tight lg:text-3xl">

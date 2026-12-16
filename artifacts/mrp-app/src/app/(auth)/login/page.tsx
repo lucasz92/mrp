@@ -81,7 +81,7 @@ export default function LoginPage() {
     <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_0%,#e7f8ef_0%,#f7f8fa_48%,#f7f8fa_100%)] px-4 py-10">
       <div className="relative w-full max-w-[420px] space-y-6">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#65e5a4] to-[#25b879] text-lg font-bold text-[#073b27] shadow-[0_5px_18px_rgba(36,157,105,0.2)]">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-brand-strong text-lg font-bold text-[#153d21] shadow-[0_5px_18px_rgba(36,124,62,0.2)]">
             M
           </div>
           <div>
@@ -100,7 +100,7 @@ export default function LoginPage() {
               {mode === "signin" ? "Iniciar sesión" : "Recuperar contraseña"}
             </CardTitle>
             <span className="flex items-center gap-1.5 rounded-full border border-[#ccebd9] bg-[#f0fbf5] px-2.5 py-1 text-[10px] font-medium text-[#16875b]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#3ecf8e]" /> Acceso seguro
+              <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Acceso seguro
             </span>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -133,7 +133,7 @@ export default function LoginPage() {
             {message && (
               <div
                 role="status"
-                className="border-l-4 border-[#1C9B68] bg-[#eaf7f0] px-3 py-2.5 text-xs text-[#1f5a3b]"
+                className="border-l-4 border-brand bg-brand-soft px-3 py-2.5 text-xs text-[#205b31]"
               >
                 {message}
               </div>
@@ -197,7 +197,7 @@ export default function LoginPage() {
                   setError(null);
                   setMessage(null);
                 }}
-                className="font-semibold text-foreground underline underline-offset-4 hover:text-[#1C9B68]"
+                className="font-semibold text-foreground underline underline-offset-4 hover:text-brand-strong"
               >
                 {mode === "signin"
                   ? "¿Olvidaste tu contraseña?"

@@ -292,11 +292,11 @@ export function CodeScanner() {
               {/* Marco de enfoque industrial sólido */}
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-8">
                 <div className="relative h-44 w-64 max-w-full border border-white/30">
-                  <span className="absolute -left-0.5 -top-0.5 h-6 w-6 border-l-4 border-t-4 border-[#1C9B68]" />
-                  <span className="absolute -right-0.5 -top-0.5 h-6 w-6 border-r-4 border-t-4 border-[#1C9B68]" />
-                  <span className="absolute -bottom-0.5 -left-0.5 h-6 w-6 border-b-4 border-l-4 border-[#1C9B68]" />
-                  <span className="absolute -bottom-0.5 -right-0.5 h-6 w-6 border-b-4 border-r-4 border-[#1C9B68]" />
-                  <span className="absolute left-2 right-2 top-1/2 h-[2px] -translate-y-1/2 bg-[#1C9B68]/85" />
+                  <span className="absolute -left-0.5 -top-0.5 h-6 w-6 border-l-4 border-t-4 border-brand" />
+                  <span className="absolute -right-0.5 -top-0.5 h-6 w-6 border-r-4 border-t-4 border-brand" />
+                  <span className="absolute -bottom-0.5 -left-0.5 h-6 w-6 border-b-4 border-l-4 border-brand" />
+                  <span className="absolute -bottom-0.5 -right-0.5 h-6 w-6 border-b-4 border-r-4 border-brand" />
+                  <span className="absolute left-2 right-2 top-1/2 h-[2px] -translate-y-1/2 bg-brand/85" />
                 </div>
               </div>
 
@@ -333,7 +333,7 @@ export function CodeScanner() {
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center gap-4 px-5 py-9 text-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#1C9B68] text-white">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand text-white">
                 <ScanBarcode className="h-8 w-8" />
               </div>
               <div className="space-y-1 max-w-md">
@@ -398,13 +398,13 @@ export function CodeScanner() {
             <CardTitle className="flex items-center gap-2">
               {result.kind === "material" && (
                 <>
-                  <Boxes className="h-4 w-4 text-[#1C9B68]" />
+                  <Boxes className="h-4 w-4 text-brand-strong" />
                   Material encontrado
                 </>
               )}
               {result.kind === "location" && (
                 <>
-                  <MapPin className="h-4 w-4 text-[#1C9B68]" />
+                  <MapPin className="h-4 w-4 text-brand-strong" />
                   Ubicación encontrada
                 </>
               )}
@@ -418,7 +418,7 @@ export function CodeScanner() {
                 result.kind === "unconfigured" ||
                 result.kind === "error") && (
                 <>
-                  <Database className="h-4 w-4 text-[#1C9B68]" />
+                  <Database className="h-4 w-4 text-brand-strong" />
                   Estado de conexión
                 </>
               )}
@@ -627,7 +627,7 @@ export function CodeScanner() {
                   >
                     <div className="min-w-0 flex items-center gap-2.5">
                       {item.kind === "material" || item.kind === "location" ? (
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1C9B68]" />
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-strong" />
                       ) : (
                         <AlertCircle className="h-4 w-4 shrink-0 text-[#a67400]" />
                       )}

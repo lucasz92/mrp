@@ -300,7 +300,7 @@ export function CatalogWorkspace({
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#138355]">{config.eyebrow}</p>
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.11em] text-brand-strong">{config.eyebrow}</p>
           <h1 className="text-2xl font-semibold tracking-[-0.035em] text-foreground lg:text-3xl">{config.plural}</h1>
           <p className="mt-1 text-sm text-muted-foreground">{config.description}</p>
         </div>
@@ -308,7 +308,7 @@ export function CatalogWorkspace({
       </header>
 
       {notice && !dialogOpen && (
-        <div role={notice.tone === "error" ? "alert" : "status"} className={`rounded-lg border px-4 py-3 text-sm ${notice.tone === "error" ? "border-[#f1c5c2] bg-white text-[#923b36]" : "border-[#b7d8c5] bg-white text-[#1f5a3b]"}`}>
+        <div role={notice.tone === "error" ? "alert" : "status"} className={`rounded-lg border px-4 py-3 text-sm ${notice.tone === "error" ? "border-[#f1c5c2] bg-white text-[#923b36]" : "border-[#b8d9bd] bg-brand-soft text-[#205b31]"}`}>
           {notice.text}
         </div>
       )}
@@ -339,7 +339,7 @@ export function CatalogWorkspace({
                         : row[column.key];
                       return <td key={column.key} className="max-w-[280px] px-5 py-3 text-xs text-foreground"><span className={column.key === "code" ? "font-mono font-semibold" : ""}>{value === null || value === "" || value === undefined ? "—" : String(value)}</span></td>;
                     })}
-                    <td className="px-5 py-3"><span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ${row.active ? "bg-[#eaf8f1] text-[#16875b]" : "bg-secondary text-muted-foreground"}`}><span className={`h-1.5 w-1.5 rounded-full ${row.active ? "bg-[#3ecf8e]" : "bg-[#a0a7ae]"}`} />{row.active ? "Activo" : "Inactivo"}</span></td>
+                    <td className="px-5 py-3"><span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ${row.active ? "bg-brand-soft text-[#205b31]" : "bg-secondary text-muted-foreground"}`}><span className={`h-1.5 w-1.5 rounded-full ${row.active ? "bg-brand" : "bg-[#a0a7ae]"}`} />{row.active ? "Activo" : "Inactivo"}</span></td>
                     {canWrite && <td className="px-5 py-3 text-right"><div className="inline-flex gap-2"><Button variant="outline" size="sm" onClick={() => openEdit(row)}>Editar</Button><Button variant="ghost" size="sm" onClick={() => toggleActive(row)}>{row.active ? "Desactivar" : "Activar"}</Button></div></td>}
                   </tr>
                 ))}
@@ -367,7 +367,7 @@ export function CatalogWorkspace({
                 <div key={field.key} className={`space-y-1.5 ${field.kind === "textarea" || field.key === "name" ? "sm:col-span-2" : ""}`}>
                   <Label htmlFor={`catalog-${field.key}`}>{field.label}{field.required ? " *" : ""}</Label>
                   {field.kind === "textarea" ? (
-                    <textarea id={`catalog-${field.key}`} value={String(values[field.key] ?? "")} onChange={(event) => setValues((current) => ({ ...current, [field.key]: event.target.value }))} rows={3} maxLength={1000} className="w-full resize-y rounded-md border border-input bg-white px-3 py-2 text-sm outline-none focus:border-[#62b995] focus:ring-3 focus:ring-[#3ecf8e]/15" />
+                    <textarea id={`catalog-${field.key}`} value={String(values[field.key] ?? "")} onChange={(event) => setValues((current) => ({ ...current, [field.key]: event.target.value }))} rows={3} maxLength={1000} className="w-full resize-y rounded-md border border-input bg-card px-3 py-2 text-sm outline-none focus:border-brand-strong focus:ring-3 focus:ring-brand/15" />
                   ) : field.kind === "select" ? (
                     <select id={`catalog-${field.key}`} value={String(values[field.key] ?? "")} onChange={(event) => setValues((current) => ({ ...current, [field.key]: event.target.value }))} className="h-10 w-full rounded-md border border-input bg-white px-3 text-sm">
                       <option value="">Sin categoría superior</option>
